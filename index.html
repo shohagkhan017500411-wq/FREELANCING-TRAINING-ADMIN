@@ -1,43 +1,379 @@
+
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FREELANCING TRAINING ADMIN</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f6fb;color:#172b4d;font-family:system-ui,"Noto Sans Bengali",sans-serif}.top{background:#102a43;color:#fff;padding:18px}.top h1{font-size:20px;margin:0}.wrap{max-width:1000px;margin:auto;padding:14px}.panel,.card{background:#fff;border:1px solid #dce5ef;border-radius:13px;padding:15px;margin:12px 0}.login{max-width:430px;margin:35px auto}input,textarea,select,button{font:inherit;width:100%;padding:11px;border:1px solid #cbd6e2;border-radius:8px;margin:6px 0 10px}button{background:#1769aa;color:#fff;border:0;font-weight:650}button.secondary{background:#e8f0f8;color:#102a43}.hide{display:none!important}.muted{color:#63758a;font-size:13px}.nav{display:flex;gap:7px;overflow:auto}.nav button{white-space:nowrap;width:auto}.section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.stat{font-size:26px;color:#1769aa;font-weight:750}.item{border:1px solid #dce5ef;border-radius:9px;padding:12px;margin:8px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:500px){.row{grid-template-columns:1fr}}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fb;color:#172b4d;font-family:system-ui,"Noto Sans Bengali",sans-serif}
+.top{background:#102a43;color:white;padding:18px}
+.top h1{font-size:20px;margin:0}
+.wrap{max-width:1000px;margin:auto;padding:14px}
+.panel,.card{background:white;border:1px solid #dce5ef;border-radius:13px;padding:15px;margin:12px 0}
+.login{max-width:430px;margin:35px auto}
+input,textarea,select,button{font:inherit;width:100%;padding:11px;border:1px solid #cbd6e2;border-radius:8px;margin:6px 0 10px}
+button{background:#1769aa;color:white;border:0;font-weight:650}
+button.secondary{background:#e8f0f8;color:#102a43}
+.hide{display:none!important}
+.muted{color:#63758a;font-size:13px}
+.nav{display:flex;gap:7px;overflow:auto}
+.nav button{white-space:nowrap;width:auto}
+.section{display:none}
+.section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.stat{font-size:26px;color:#1769aa;font-weight:750}
+.item{border:1px solid #dce5ef;border-radius:9px;padding:12px;margin:8px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+a{color:#1769aa}
+@media(max-width:500px){.row{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
-<header class="top"><h1>FREELANCING TRAINING ADMIN</h1><div>অ্যাডমিন ড্যাশবোর্ড</div></header>
+<header class="top">
+<h1>FREELANCING TRAINING ADMIN</h1>
+<div>অ্যাডমিন ড্যাশবোর্ড</div>
+</header>
+
 <main class="wrap">
-<section id="login" class="panel login"><h2>অ্যাডমিন লগইন</h2><form id="loginForm">
-<label>Gmail</label><input id="email" type="email" required placeholder="আপনার Gmail">
-<label>Password</label><input id="password" type="password" required placeholder="পাসওয়ার্ড">
-<button>লগইন</button></form><p id="loginMsg" class="muted"></p></section>
+
+<section id="login" class="panel login">
+<h2>অ্যাডমিন লগইন</h2>
+<form id="loginForm">
+<label>Gmail</label>
+<input id="email" type="email" required placeholder="আপনার Gmail">
+<label>Password</label>
+<input id="password" type="password" required placeholder="পাসওয়ার্ড">
+<button>লগইন</button>
+</form>
+<button type="button" class="secondary" id="forgotBtn">পাসওয়ার্ড ভুলে গেছেন?</button>
+<p id="loginMsg" class="muted"></p>
+</section>
+
+<section id="resetPanel" class="panel login hide">
+<h2>নতুন পাসওয়ার্ড সেট করুন</h2>
+<form id="resetForm">
+<label>নতুন পাসওয়ার্ড</label>
+<input id="newPassword" type="password" minlength="8" required placeholder="কমপক্ষে ৮ অক্ষর">
+<label>পাসওয়ার্ড নিশ্চিত করুন</label>
+<input id="confirmPassword" type="password" minlength="8" required placeholder="আবার লিখুন">
+<button>নতুন পাসওয়ার্ড সংরক্ষণ</button>
+</form>
+<p id="resetMsg" class="muted"></p>
+</section>
+
 <section id="app" class="hide">
-<div class="panel row"><div><b id="adminEmail"></b><div class="muted">সুরক্ষিত অ্যাডমিন সেশন</div></div><button id="logout" class="secondary">লগআউট</button></div>
-<nav class="nav" id="nav"><button data-tab="home">ওভারভিউ</button><button data-tab="courses">কোর্স</button><button data-tab="payments">পেমেন্ট</button><button data-tab="schedule">ক্লাস সূচি</button><button data-tab="videos">ভিডিও</button><button data-tab="messages">মেসেজ</button></nav>
-<div id="home" class="section active"><div class="grid"><div class="card">মোট কোর্স<div class="stat" id="courseCount">—</div></div><div class="card">পেমেন্ট<div class="stat" id="paymentCount">—</div></div><div class="card">মেসেজ<div class="stat" id="messageCount">—</div></div></div><div class="panel"><p class="muted">Student website-এর পুরোনো localStorage/demo ডেটা এখানে নিজে থেকে আসবে না। শিক্ষার্থীদের সাইটকে পরে এই Supabase টেবিলগুলোর সঙ্গে যুক্ত করতে হবে।</p><button id="refresh">রিফ্রেশ</button></div></div>
-<div id="courses" class="section"><div class="panel"><h3>কোর্স যোগ করুন</h3><form id="courseForm"><input name="title" required placeholder="কোর্সের নাম"><textarea name="description" placeholder="বিবরণ"></textarea><div class="row"><input name="price" type="number" min="0" required placeholder="ফি (টাকা)"><select name="published"><option value="true">প্রকাশিত</option><option value="false">খসড়া</option></select></div><button>সংরক্ষণ</button></form></div><div class="panel"><h3>কোর্স তালিকা</h3><div id="courseList"></div></div></div>
-<div id="payments" class="section"><div class="panel"><h3>পেমেন্ট আবেদন</h3><div id="paymentList"></div></div></div>
-<div id="schedule" class="section"><div class="panel"><h3>ক্লাসের সময়সূচি</h3><form id="scheduleForm"><input name="title" required placeholder="ক্লাসের নাম"><input name="starts_at" type="datetime-local" required><input name="meeting_url" type="url" placeholder="ক্লাস লিংক (ঐচ্ছিক)"><textarea name="notes" placeholder="নোট"></textarea><button>সময় সংরক্ষণ</button></form></div><div class="panel" id="scheduleList"></div></div>
-<div id="videos" class="section"><div class="panel"><h3>ভিডিও লিংক</h3><form id="videoForm"><input name="course_id" type="number" min="1" required placeholder="Course ID"><input name="title" required placeholder="ভিডিওর নাম"><input name="video_url" type="url" required placeholder="ভিডিও URL"><button>ভিডিও সংরক্ষণ</button></form><div id="videoList"></div></div></div>
-<div id="messages" class="section"><div class="panel"><h3>শিক্ষার্থীদের মেসেজ</h3><div id="messageList"></div></div></div>
-</section></main>
+<div class="panel row">
+<div><b id="adminEmail"></b><div class="muted">সুরক্ষিত অ্যাডমিন সেশন</div></div>
+<button id="logout" class="secondary">লগআউট</button>
+</div>
+
+<nav class="nav" id="nav">
+<button data-tab="home">ওভারভিউ</button>
+<button data-tab="courses">কোর্স</button>
+<button data-tab="payments">পেমেন্ট</button>
+<button data-tab="schedule">ক্লাস সূচি</button>
+<button data-tab="videos">ভিডিও</button>
+<button data-tab="messages">মেসেজ</button>
+</nav>
+
+<div id="home" class="section active">
+<div class="grid">
+<div class="card">মোট কোর্স<div class="stat" id="courseCount">—</div></div>
+<div class="card">পেমেন্ট<div class="stat" id="paymentCount">—</div></div>
+<div class="card">মেসেজ<div class="stat" id="messageCount">—</div></div>
+</div>
+<div class="panel">
+<p class="muted">শিক্ষার্থী ওয়েবসাইটের পুরোনো localStorage/demo তথ্য এখানে নিজে থেকে আসবে না। শিক্ষার্থী সাইটকে আলাদাভাবে Supabase-এর সঙ্গে যুক্ত করতে হবে।</p>
+<button id="refresh">রিফ্রেশ</button>
+</div>
+</div>
+
+<div id="courses" class="section">
+<div class="panel">
+<h3>কোর্স যোগ করুন</h3>
+<form id="courseForm">
+<input name="title" required placeholder="কোর্সের নাম">
+<textarea name="description" placeholder="বিবরণ"></textarea>
+<div class="row">
+<input name="price" type="number" min="0" required placeholder="ফি (টাকা)">
+<select name="is_active">
+<option value="true">প্রকাশিত</option>
+<option value="false">খসড়া</option>
+</select>
+</div>
+<button>সংরক্ষণ</button>
+</form>
+</div>
+<div class="panel"><h3>কোর্স তালিকা</h3><div id="courseList"></div></div>
+</div>
+
+<div id="payments" class="section">
+<div class="panel"><h3>পেমেন্ট আবেদন</h3><div id="paymentList"></div></div>
+</div>
+
+<div id="schedule" class="section">
+<div class="panel">
+<h3>ক্লাসের সময়সূচি</h3>
+<form id="scheduleForm">
+<input name="title" required placeholder="ক্লাসের নাম">
+<input name="schedule_at" type="datetime-local" required>
+<input name="meeting_link" type="url" placeholder="ক্লাস লিংক">
+<textarea name="details" placeholder="নোট"></textarea>
+<button>সময় সংরক্ষণ</button>
+</form>
+</div>
+<div class="panel" id="scheduleList"></div>
+</div>
+
+<div id="videos" class="section">
+<div class="panel">
+<h3>ভিডিও লিংক</h3>
+<form id="videoForm">
+<input name="course_id" type="number" min="1" required placeholder="Course ID">
+<input name="title" required placeholder="ভিডিওর নাম">
+<input name="video_url" type="url" required placeholder="ভিডিও URL">
+<textarea name="description" placeholder="বিবরণ"></textarea>
+<button>ভিডিও সংরক্ষণ</button>
+</form>
+<div id="videoList"></div>
+</div>
+</div>
+
+<div id="messages" class="section">
+<div class="panel"><h3>শিক্ষার্থীদের মেসেজ</h3><div id="messageList"></div></div>
+</div>
+
+</section>
+</main>
+
 <script>
-const db=window.supabase.createClient('https://mdkdgoytlfqumjfnqrgb.supabase.co','sb_publishable_UEkgKpDBAiDh6ojNFp_U2g_dMcVc-Wy');
-const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function loginView(){$('login').classList.remove('hide');$('app').classList.add('hide')}
-function appView(u){$('login').classList.add('hide');$('app').classList.remove('hide');$('adminEmail').textContent=u.email||'Admin'}
-async function verify(){let {data:{session}}=await db.auth.getSession();if(!session)return loginView();let {data,error}=await db.rpc('is_admin');if(error||data!==true){await db.auth.signOut();loginView();$('loginMsg').textContent='এই অ্যাকাউন্ট অ্যাডমিন হিসেবে অনুমোদিত নয়। Supabase SQL setup করুন।';return}appView(session.user);loadAll()}
-$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginMsg').textContent='লগইন হচ্ছে...';let {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginMsg').textContent=error.message;return}let r=await db.rpc('is_admin');if(r.error||r.data!==true){await db.auth.signOut();$('loginMsg').textContent='এই Gmail অ্যাডমিন হিসেবে অনুমোদিত নয়। SQL setup যাচাই করুন।';return}appView(data.user);loadAll()};
-$('logout').onclick=async()=>{await db.auth.signOut();loginView()};$('refresh').onclick=loadAll;
-$('nav').onclick=e=>{let b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))};
-async function list(table,target,fn){let {data,error}=await db.from(table).select('*').order('created_at',{ascending:false}).limit(100);$(target).innerHTML=error?'<p class="muted">'+esc(error.message)+'</p>':data.length?data.map(fn).join(''):'<p class="muted">এখনো কোনো তথ্য নেই।</p>';return data||[]}
-async function loadAll(){let c=await list('courses','courseList',x=>'<div class="item"><b>'+esc(x.title)+' (#'+x.id+')</b><div class="muted">৳'+esc(x.price)+' · '+(x.published?'প্রকাশিত':'খসড়া')+' · '+esc(x.description)+'</div></div>');let p=await list('payment_submissions','paymentList',x=>'<div class="item"><b>'+esc(x.student_name||'শিক্ষার্থী')+' · ৳'+esc(x.amount)+'</b><div class="muted">Course '+esc(x.course_id)+' · '+esc(x.method)+' · Txn '+esc(x.transaction_id)+' · '+esc(x.status)+'</div><div class="row"><button onclick="paymentStatus('+Number(x.id)+',\\'approved\\')">অনুমোদন</button><button onclick="paymentStatus('+Number(x.id)+',\\'rejected\\')">বাতিল</button></div></div>');let m=await list('messages','messageList',x=>'<div class="item"><b>'+esc(x.subject||'মেসেজ')+'</b><div>'+esc(x.body)+'</div><div class="muted">User: '+esc(x.user_id)+'</div></div>');$('courseCount').textContent=c.length;$('paymentCount').textContent=p.length;$('messageCount').textContent=m.length;await list('class_schedules','scheduleList',x=>'<div class="item"><b>'+esc(x.title)+'</b><div class="muted">'+esc(new Date(x.starts_at).toLocaleString())+' '+esc(x.notes)+'</div></div>');await list('course_videos','videoList',x=>'<div class="item"><b>'+esc(x.title)+' · Course '+esc(x.course_id)+'</b><br><a href="'+esc(x.video_url)+'" target="_blank" rel="noopener">ভিডিও খুলুন</a></div>')}
-window.paymentStatus=async(id,status)=>{let {error}=await db.from('payment_submissions').update({status}).eq('id',id);if(error)alert(error.message);else loadAll()};
-$('courseForm').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),{error}=await db.from('courses').insert({title:f.get('title'),description:f.get('description'),price:Number(f.get('price')),published:f.get('published')==='true'});if(error)alert(error.message);else{e.target.reset();loadAll()}};
-$('scheduleForm').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),{error}=await db.from('class_schedules').insert({title:f.get('title'),starts_at:new Date(f.get('starts_at')).toISOString(),meeting_url:f.get('meeting_url')||null,notes:f.get('notes')});if(error)alert(error.message);else{e.target.reset();loadAll()}};
-$('videoForm').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),{error}=await db.from('course_videos').insert({course_id:Number(f.get('course_id')),title:f.get('title'),video_url:f.get('video_url')});if(error)alert(error.message);else{e.target.reset();loadAll()}};
+const db=window.supabase.createClient(
+'https://mdkdgoytlfqumjfnqrgb.supabase.co',
+'sb_publishable_UEkgKpDBAiDh6ojNFp_U2g_dMcVc-Wy'
+);
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+function loginView(){
+$('login').classList.remove('hide');
+$('app').classList.add('hide');
+$('resetPanel').classList.add('hide');
+}
+
+function appView(u){
+$('login').classList.add('hide');
+$('resetPanel').classList.add('hide');
+$('app').classList.remove('hide');
+$('adminEmail').textContent=u.email||'Admin';
+}
+
+async function verify(){
+let {data:{session}}=await db.auth.getSession();
+if(!session){loginView();return}
+let {data,error}=await db.rpc('is_admin');
+if(error||data!==true){
+await db.auth.signOut();
+loginView();
+$('loginMsg').textContent='এই অ্যাকাউন্ট অ্যাডমিন হিসেবে অনুমোদিত নয়।';
+return;
+}
+appView(session.user);
+loadAll();
+}
+
+$('loginForm').onsubmit=async e=>{
+e.preventDefault();
+$('loginMsg').textContent='লগইন হচ্ছে...';
+let {data,error}=await db.auth.signInWithPassword({
+email:$('email').value.trim(),
+password:$('password').value
+});
+if(error){$('loginMsg').textContent=error.message;return}
+let r=await db.rpc('is_admin');
+if(r.error||r.data!==true){
+await db.auth.signOut();
+$('loginMsg').textContent='এই Gmail অ্যাডমিন হিসেবে অনুমোদিত নয়।';
+return;
+}
+appView(data.user);
+loadAll();
+};
+
+// পাসওয়ার্ড রিসেট লিংক পাঠানো
+$('forgotBtn').onclick=async()=>{
+const email=$('email').value.trim();
+if(!email){
+$('loginMsg').textContent='আগে Gmail ঘরে আপনার ইমেইল লিখুন।';
+return;
+}
+$('loginMsg').textContent='রিসেট লিংক পাঠানো হচ্ছে...';
+const {error}=await db.auth.resetPasswordForEmail(email,{
+redirectTo:window.location.origin+window.location.pathname
+});
+$('loginMsg').textContent=error
+?error.message
+:'ইমেইলটি Supabase-এ থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে। Gmail Inbox/Spam দেখুন।';
+};
+
+// রিসেট লিংক দিয়ে ফিরে এলে নতুন পাসওয়ার্ড
+db.auth.onAuthStateChange((event,session)=>{
+if(event==='PASSWORD_RECOVERY'){
+$('login').classList.add('hide');
+$('app').classList.add('hide');
+$('resetPanel').classList.remove('hide');
+}
+});
+
+$('resetForm').onsubmit=async e=>{
+e.preventDefault();
+const p=$('newPassword').value;
+const c=$('confirmPassword').value;
+if(p.length<8){
+$('resetMsg').textContent='পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।';
+return;
+}
+if(p!==c){
+$('resetMsg').textContent='দুটি পাসওয়ার্ড এক হয়নি।';
+return;
+}
+$('resetMsg').textContent='সংরক্ষণ হচ্ছে...';
+const {error}=await db.auth.updateUser({password:p});
+if(error){
+$('resetMsg').textContent=error.message;
+return;
+}
+$('resetMsg').textContent='পাসওয়ার্ড পরিবর্তন হয়েছে। এখন লগইন করুন।';
+await db.auth.signOut();
+$('resetPanel').classList.add('hide');
+loginView();
+$('loginMsg').textContent='নতুন পাসওয়ার্ড দিয়ে লগইন করুন।';
+};
+
+$('logout').onclick=async()=>{
+await db.auth.signOut();
+loginView();
+};
+$('refresh').onclick=loadAll;
+
+$('nav').onclick=e=>{
+let b=e.target.closest('[data-tab]');
+if(!b)return;
+document.querySelectorAll('.section').forEach(x=>
+x.classList.toggle('active',x.id===b.dataset.tab)
+);
+};
+
+async function list(table,target,fn){
+let {data,error}=await db.from(table).select('*').limit(100);
+$(target).innerHTML=error
+?'<p class="muted">'+esc(error.message)+'</p>'
+:data?.length
+?data.map(fn).join('')
+:'<p class="muted">এখনো কোনো তথ্য নেই।</p>';
+return data||[];
+}
+
+async function loadAll(){
+let c=await list('courses','courseList',x=>
+'<div class="item"><b>'+esc(x.title)+' (#'+esc(x.id)+')</b>'+
+'<div class="muted">৳'+esc(x.price)+' · '+
+(x.is_active?'প্রকাশিত':'খসড়া')+' · '+esc(x.description)+'</div></div>'
+);
+
+let p=await list('payment_submissions','paymentList',x=>
+'<div class="item"><b>'+esc(x.student_name||'শিক্ষার্থী')+
+' · '+esc(x.course_title||'')+'</b>'+
+'<div class="muted">৳'+esc(x.amount||'')+
+' · '+esc(x.payment_method||'')+
+' · '+esc(x.sender_number||'')+
+' · Txn '+esc(x.transaction_id||'')+
+' · '+esc(x.status)+'</div>'+
+'<div class="row">'+
+'<button onclick="paymentStatus('+Number(x.id)+',\'approved\')">অনুমোদন</button>'+
+'<button onclick="paymentStatus('+Number(x.id)+',\'rejected\')">বাতিল</button>'+
+'</div></div>'
+);
+
+let m=await list('messages','messageList',x=>
+'<div class="item"><div>'+esc(x.message)+'</div>'+
+'<div class="muted">User: '+esc(x.user_id)+'</div>'+
+(x.admin_reply?'<p>অ্যাডমিনের উত্তর: '+esc(x.admin_reply)+'</p>':'')+
+'</div>'
+);
+
+$('courseCount').textContent=c.length;
+$('paymentCount').textContent=p.length;
+$('messageCount').textContent=m.length;
+
+await list('class_schedules','scheduleList',x=>
+'<div class="item"><b>'+esc(x.title)+'</b>'+
+'<div class="muted">'+esc(x.schedule_at||'')+
+' '+esc(x.details||'')+'</div>'+
+(x.meeting_link?'<a href="'+esc(x.meeting_link)+'" target="_blank" rel="noopener">ক্লাস লিংক</a>':'')+
+'</div>'
+);
+
+await list('course_videos','videoList',x=>
+'<div class="item"><b>'+esc(x.title)+
+' · Course '+esc(x.course_id)+'</b><br>'+
+'<a href="'+esc(x.video_url)+'" target="_blank" rel="noopener">ভিডিও খুলুন</a>'+
+'<div class="muted">'+esc(x.description||'')+'</div></div>'
+);
+}
+
+window.paymentStatus=async(id,status)=>{
+let {error}=await db.from('payment_submissions')
+.update({status}).eq('id',id);
+if(error)alert(error.message);
+else loadAll();
+};
+
+$('courseForm').onsubmit=async e=>{
+e.preventDefault();
+let f=new FormData(e.target);
+let {error}=await db.from('courses').insert({
+title:f.get('title'),
+description:f.get('description'),
+price:Number(f.get('price')),
+is_active:f.get('is_active')==='true'
+});
+if(error)alert(error.message);
+else{e.target.reset();loadAll();}
+};
+
+$('scheduleForm').onsubmit=async e=>{
+e.preventDefault();
+let f=new FormData(e.target);
+let {error}=await db.from('class_schedules').insert({
+title:f.get('title'),
+schedule_at:new Date(f.get('schedule_at')).toISOString(),
+meeting_link:f.get('meeting_link')||null,
+details:f.get('details')
+});
+if(error)alert(error.message);
+else{e.target.reset();loadAll();}
+};
+
+$('videoForm').onsubmit=async e=>{
+e.preventDefault();
+let f=new FormData(e.target);
+let {error}=await db.from('course_videos').insert({
+course_id:Number(f.get('course_id')),
+title:f.get('title'),
+video_url:f.get('video_url'),
+description:f.get('description')
+});
+if(error)alert(error.message);
+else{e.target.reset();loadAll();}
+};
+
 verify();
-</script></body></html>
+</script>
+</body>
+</html>
