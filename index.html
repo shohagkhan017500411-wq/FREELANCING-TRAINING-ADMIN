@@ -6,42 +6,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FREELANCING TRAINING ADMIN</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f6fb;color:#172b4d;font-family:Arial,sans-serif}
-header{background:#102a43;color:white;padding:18px}
+body{
+ margin:0;
+ background:#f2f6fb;
+ color:#172b4d;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#102a43;
+ color:white;
+ padding:18px;
+}
 header h2{margin:0}
-main{max-width:1150px;margin:auto;padding:14px}
-.panel,.card{background:white;border:1px solid #dce5ef;border-radius:12px;padding:15px;margin:12px 0}
-input,textarea,select{width:100%;padding:12px;border:1px solid #cbd6e2;border-radius:8px;margin:7px 0;font:inherit}
+main{
+ max-width:1150px;
+ margin:auto;
+ padding:14px;
+ padding-bottom:100px;
+}
+.panel,.card{
+ background:white;
+ border:1px solid #dce5ef;
+ border-radius:12px;
+ padding:15px;
+ margin:12px 0;
+}
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd6e2;
+ border-radius:8px;
+ margin:7px 0;
+ font:inherit;
+}
 textarea{min-height:75px}
-button{background:#1769aa;color:white;border:0;border-radius:8px;padding:11px 14px;margin:4px;cursor:pointer}
+button{
+ background:#1769aa;
+ color:white;
+ border:0;
+ border-radius:8px;
+ padding:11px 14px;
+ margin:4px;
+ cursor:pointer;
+}
 button:hover{opacity:.88}
 .secondary{background:#e8f0f8;color:#102a43}
 .danger{background:#c0392b}
 .success{background:#16834a}
 .hide{display:none!important}
-.nav{display:flex;gap:5px;overflow-x:auto;padding:5px 0}
-.nav button{white-space:nowrap}
+
+.nav{
+ position:fixed;
+ left:0;
+ right:0;
+ bottom:0;
+ z-index:1000;
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:3px;
+ padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+ background:#fff;
+ border-top:1px solid #dce5ef;
+ box-shadow:0 -3px 14px rgba(16,42,67,.12);
+}
+.nav button{
+ margin:0;
+ min-width:0;
+ padding:10px 2px;
+ border-radius:7px;
+ font-size:12px;
+ white-space:normal;
+ line-height:1.2;
+ background:#e8f0f8;
+ color:#102a43;
+}
+.nav button.active-nav{
+ background:#102a43;
+ color:white;
+}
+
 .section{display:none}
 .section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.item{border:1px solid #dce5ef;border-radius:9px;padding:12px;margin:9px 0;background:#fff}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:10px;
+}
+.item{
+ border:1px solid #dce5ef;
+ border-radius:9px;
+ padding:12px;
+ margin:9px 0;
+ background:#fff;
+}
 .muted{color:#63758a;font-size:13px}
-.stat{font-size:26px;font-weight:bold;color:#1769aa;margin-top:8px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{
+ font-size:26px;
+ font-weight:bold;
+ color:#1769aa;
+ margin-top:8px;
+}
+.row{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ align-items:center;
+}
 .row>*{flex:1}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.tag{display:inline-block;background:#e8f0f8;padding:5px 9px;border-radius:20px;font-size:12px}
-video{width:100%;background:#111;border-radius:10px}
-a{color:#1769aa;overflow-wrap:anywhere}
+.topline{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.tag{
+ display:inline-block;
+ background:#e8f0f8;
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:12px;
+}
+video{
+ width:100%;
+ background:#111;
+ border-radius:10px;
+}
+a{
+ color:#1769aa;
+ overflow-wrap:anywhere;
+}
+
 @media(max-width:500px){
  header h2{font-size:18px}
- main{padding:9px}
- .nav button{font-size:12px;padding:10px}
+ main{padding:9px;padding-bottom:95px}
+ .nav{gap:2px;padding-left:3px;padding-right:3px}
+ .nav button{
+  font-size:10px;
+  padding:9px 1px;
+ }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -69,24 +179,27 @@ a{color:#1769aa;overflow-wrap:anywhere}
 <button onclick="logout()" class="secondary">Logout</button>
 </div>
 
-<nav class="nav">
-<button onclick="tab('overview')">Overview</button>
-<button onclick="tab('courses')">Courses</button>
-<button onclick="tab('payments')">Payments</button>
-<button onclick="tab('schedule')">Class Schedule</button>
-<button onclick="tab('videos')">Videos</button>
-<button onclick="tab('messages')">Messages</button>
-</nav>
-
 <!-- OVERVIEW + STUDENT MANAGEMENT -->
 <div id="overview" class="section active">
 <h3>Overview</h3>
 
 <div class="grid">
-<div class="card">Total Students<div class="stat" id="totalStudents">0</div></div>
-<div class="card">Total Courses<div class="stat" id="totalCourses">0</div></div>
-<div class="card">Payments<div class="stat" id="totalPayments">0</div></div>
-<div class="card">Messages<div class="stat" id="totalMessages">0</div></div>
+<div class="card">
+Total Students
+<div class="stat" id="totalStudents">0</div>
+</div>
+<div class="card">
+Total Courses
+<div class="stat" id="totalCourses">0</div>
+</div>
+<div class="card">
+Payments
+<div class="stat" id="totalPayments">0</div>
+</div>
+<div class="card">
+Messages
+<div class="stat" id="totalMessages">0</div>
+</div>
 </div>
 
 <div class="panel">
@@ -94,7 +207,9 @@ a{color:#1769aa;overflow-wrap:anywhere}
 <h3>Student Management</h3>
 <button onclick="loadStudents()">Refresh</button>
 </div>
-<input id="studentSearch" placeholder="শিক্ষার্থীর নাম বা Gmail খুঁজুন" oninput="searchStudents()">
+<input id="studentSearch"
+placeholder="শিক্ষার্থীর নাম বা Gmail খুঁজুন"
+oninput="searchStudents()">
 <div id="studentList">Loading students...</div>
 </div>
 
@@ -122,9 +237,10 @@ a{color:#1769aa;overflow-wrap:anywhere}
 <div id="paymentList">Loading payments...</div>
 </div>
 
-<!-- SCHEDULE -->
+<!-- CLASS SCHEDULE -->
 <div id="schedule" class="section">
 <h3>Class Schedule</h3>
+
 <div class="panel">
 <input id="classTitle" placeholder="Class Name">
 <input id="classDate" type="datetime-local">
@@ -132,6 +248,7 @@ a{color:#1769aa;overflow-wrap:anywhere}
 <textarea id="classDetails" placeholder="Class Details"></textarea>
 <button onclick="addSchedule()">Save Schedule</button>
 </div>
+
 <div id="scheduleList"></div>
 </div>
 
@@ -179,7 +296,10 @@ a{color:#1769aa;overflow-wrap:anywhere}
 <button class="success" onclick="startLive()">Start Live</button>
 <button class="danger" onclick="stopLive()">Stop Live</button>
 <div id="livePlayer"></div>
-<p class="muted">এখানে Live URL সংরক্ষণ/দেখানো হয়। শিক্ষার্থীদের ওয়েবসাইটে Live দেখাতে আলাদা সংযোগ প্রয়োজন।</p>
+<p class="muted">
+এখানে Live URL সংরক্ষণ/দেখানো হয়।
+শিক্ষার্থীদের ওয়েবসাইটে Live দেখাতে আলাদা সংযোগ প্রয়োজন।
+</p>
 </div>
 </div>
 
@@ -189,6 +309,16 @@ a{color:#1769aa;overflow-wrap:anywhere}
 <div id="messageList">Loading messages...</div>
 </div>
 
+<!-- FIXED BOTTOM NAVIGATION -->
+<nav class="nav" aria-label="Admin navigation">
+<button class="active-nav" onclick="tab('overview',this)">Overview</button>
+<button onclick="tab('courses',this)">Courses</button>
+<button onclick="tab('payments',this)">Payments</button>
+<button onclick="tab('schedule',this)">Class Schedule</button>
+<button onclick="tab('videos',this)">Videos</button>
+<button onclick="tab('messages',this)">Messages</button>
+</nav>
+
 </section>
 </main>
 
@@ -196,7 +326,10 @@ a{color:#1769aa;overflow-wrap:anywhere}
 const SUPABASE_URL = "https://mdkdgoytlfqumjfnqrgb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_UEkgKpDBAiDh6ojNFp_U2g_dMcVc-Wy";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
 
 let students=[];
 let courses=[];
@@ -205,12 +338,14 @@ let payments=[];
 let schedules=[];
 let messages=[];
 let currentFolder="";
-let currentCourseId="";
 
 function esc(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
@@ -218,12 +353,23 @@ function safeURL(value){
  try{
   const u=new URL(value);
   return u.protocol==="https:"?u.href:"";
- }catch{return "";}
+ }catch{
+  return "";
+ }
 }
 
-function tab(name){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+function tab(name,button){
+ document.querySelectorAll(".section").forEach(s=>{
+  s.classList.remove("active");
+ });
+
  document.getElementById(name).classList.add("active");
+
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.remove("active-nav");
+ });
+
+ if(button)button.classList.add("active-nav");
 
  if(name==="overview")loadStudents();
  if(name==="courses")loadCourses();
@@ -231,6 +377,8 @@ function tab(name){
  if(name==="schedule")loadSchedules();
  if(name==="videos")loadVideos();
  if(name==="messages")loadMessages();
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function login(){
@@ -245,7 +393,9 @@ async function login(){
 
  msg.textContent="Login হচ্ছে...";
 
- const {data,error}=await db.auth.signInWithPassword({email,password});
+ const {data,error}=await db.auth.signInWithPassword({
+  email,password
+ });
 
  if(error){
   msg.textContent=error.message;
@@ -274,10 +424,12 @@ async function logout(){
 
 async function getRows(table){
  const {data,error}=await db.from(table).select("*").limit(300);
+
  if(error){
   console.error(table,error);
   return [];
  }
+
  return data||[];
 }
 
@@ -315,6 +467,7 @@ async function loadStudents(){
 
 function searchStudents(){
  const q=document.getElementById("studentSearch").value.toLowerCase();
+
  document.querySelectorAll(".studentItem").forEach(el=>{
   el.style.display=el.innerText.toLowerCase().includes(q)?"":"none";
  });
@@ -328,8 +481,10 @@ async function showStudent(id){
  box.classList.remove("hide");
 
  let accessRows=[];
+
  const result=await db.from("student_courses")
-  .select("*").eq("student_id",id);
+  .select("*")
+  .eq("student_id",id);
 
  if(!result.error)accessRows=result.data||[];
 
@@ -338,17 +493,21 @@ async function showStudent(id){
  <h3>Student Profile</h3>
  <button class="secondary" onclick="closeStudent()">Close</button>
  </div>
+
  <div class="item">
  <b>${esc(s.name)}</b>
  <p>Gmail: ${esc(s.email)}</p>
  <p>Phone: ${esc(s.phone)}</p>
  <p>Registration: ${esc(s.created_at)}</p>
  </div>
+
  <h4>Course Access</h4>
+
  <div id="studentCourseAccess">
  ${courses.map(c=>{
   const a=accessRows.find(x=>String(x.course_id)===String(c.id));
   const unlocked=a?a.is_unlocked:false;
+
   return `
   <div class="item">
    <b>${esc(c.title)}</b>
@@ -358,7 +517,11 @@ async function showStudent(id){
   </div>`;
  }).join("")||"আগে Course তৈরি করুন।"}
  </div>
- <p class="muted">Unlock/Block চালাতে student_courses টেবিল এবং উপযুক্ত database policy প্রয়োজন। Block করলে পেমেন্ট রেকর্ড মুছে যায় না।</p>
+
+ <p class="muted">
+ Unlock/Block চালাতে student_courses টেবিল এবং উপযুক্ত database policy প্রয়োজন।
+ Block করলে পেমেন্ট রেকর্ড মুছে যায় না।
+ </p>
  `;
 
  box.scrollIntoView({behavior:"smooth"});
@@ -388,6 +551,7 @@ async function setCourseAccess(studentId,courseId,unlocked){
 
 async function loadCourses(){
  courses=await getRows("courses");
+
  document.getElementById("totalCourses").textContent=courses.length;
 
  document.getElementById("courseList").innerHTML=
@@ -401,7 +565,9 @@ async function loadCourses(){
  `).join("")||"No courses found";
 
  document.getElementById("videoCourse").innerHTML=
- courses.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
+ courses.map(c=>`
+ <option value="${esc(c.id)}">${esc(c.title)}</option>
+ `).join("");
 }
 
 async function addCourse(){
@@ -421,9 +587,11 @@ async function addCourse(){
  if(error){alert(error.message);return;}
 
  alert("Course Added");
+
  document.getElementById("courseTitle").value="";
  document.getElementById("courseDescription").value="";
  document.getElementById("coursePrice").value="";
+
  loadCourses();
 }
 
@@ -431,6 +599,7 @@ async function deleteCourse(id){
  if(!confirm("এই Course মুছে ফেলতে চান?"))return;
 
  const {error}=await db.from("courses").delete().eq("id",id);
+
  if(error){alert(error.message);return;}
 
  loadCourses();
@@ -440,6 +609,7 @@ async function deleteCourse(id){
 
 async function loadPayments(){
  payments=await getRows("payment_submissions");
+
  document.getElementById("totalPayments").textContent=payments.length;
 
  document.getElementById("paymentList").innerHTML=
@@ -457,9 +627,11 @@ async function loadPayments(){
 
 async function paymentStatus(id,status){
  const {error}=await db.from("payment_submissions")
-  .update({status}).eq("id",id);
+  .update({status})
+  .eq("id",id);
 
  if(error){alert(error.message);return;}
+
  loadPayments();
 }
 
@@ -503,7 +675,8 @@ async function loadSchedules(){
  <b>${esc(s.title)}</b>
  <p>${esc(s.schedule_at)}</p>
  <p>${esc(s.details)}</p>
- ${safeURL(s.meeting_link)?`<a href="${safeURL(s.meeting_link)}" target="_blank" rel="noopener">Meeting Link</a>`:""}
+ ${safeURL(s.meeting_link)?
+ `<a href="${safeURL(s.meeting_link)}" target="_blank" rel="noopener">Meeting Link</a>`:""}
  </div>
  `).join("")||"No class schedule";
 }
@@ -529,6 +702,7 @@ async function addVideo(){
 
  document.getElementById("videoTitle").value="";
  document.getElementById("videoURL").value="";
+
  loadVideos();
 }
 
@@ -536,8 +710,10 @@ async function loadVideos(){
  videos=await getRows("course_videos");
 
  const folders={};
+
  videos.forEach(v=>{
   const name=v.folder_name||"Other Videos";
+
   if(!folders[name])folders[name]=[];
   folders[name].push(v);
  });
@@ -566,7 +742,9 @@ function openFolder(encodedName){
 }
 
 function renderOpenedVideos(){
- const files=videos.filter(v=>(v.folder_name||"Other Videos")===currentFolder);
+ const files=videos.filter(v=>
+  (v.folder_name||"Other Videos")===currentFolder
+ );
 
  document.getElementById("openedVideoList").innerHTML=
  files.map(v=>`
@@ -600,7 +778,10 @@ async function addVideoToFolder(){
   return;
  }
 
- const folderVideos=videos.filter(v=>(v.folder_name||"Other Videos")===currentFolder);
+ const folderVideos=videos.filter(v=>
+  (v.folder_name||"Other Videos")===currentFolder
+ );
+
  const first=folderVideos[0];
 
  if(!first){
@@ -619,6 +800,7 @@ async function addVideoToFolder(){
 
  document.getElementById("pageVideoTitle").value="";
  document.getElementById("pageVideoURL").value="";
+
  hideAddVideo();
  await loadVideos();
  renderOpenedVideos();
@@ -629,15 +811,22 @@ function playVideo(id){
  if(!v)return;
 
  const url=safeURL(v.video_url);
- if(!url){alert("Video URL সঠিক নয়।");return;}
+
+ if(!url){
+  alert("Video URL সঠিক নয়।");
+  return;
+ }
 
  const box=document.getElementById("videoPlayerBox");
  box.classList.remove("hide");
+
  box.innerHTML=`
  <h3>${esc(v.title)}</h3>
  <p>Video Link:</p>
  <a href="${url}" target="_blank" rel="noopener">Open Video in New Tab</a>
- <p class="muted">ভিডিও সরাসরি পেজে চালাতে হলে ভিডিও হোস্টিংয়ের উপযোগী embed URL প্রয়োজন হতে পারে।</p>
+ <p class="muted">
+ ভিডিও সরাসরি পেজে চালাতে হলে ভিডিও হোস্টিংয়ের উপযোগী embed URL প্রয়োজন হতে পারে।
+ </p>
  `;
 }
 
@@ -645,12 +834,14 @@ function playVideo(id){
 
 function startLive(){
  const url=document.getElementById("liveURL").value.trim();
+
  if(!safeURL(url)){
   alert("সঠিক HTTPS Live URL দিন।");
   return;
  }
 
  document.getElementById("liveStatus").textContent="LIVE";
+
  document.getElementById("livePlayer").innerHTML=
  `<p><a href="${safeURL(url)}" target="_blank" rel="noopener">Open Live Stream</a></p>`;
 }
@@ -664,6 +855,7 @@ function stopLive(){
 
 async function loadMessages(){
  messages=await getRows("messages");
+
  document.getElementById("totalMessages").textContent=messages.length;
 
  document.getElementById("messageList").innerHTML=
@@ -680,10 +872,12 @@ async function loadMessages(){
 
 async function replyMessage(id){
  const reply=document.getElementById("reply-"+id).value.trim();
+
  if(!reply)return alert("Reply লিখুন।");
 
  const {error}=await db.from("messages")
-  .update({admin_reply:reply}).eq("id",id);
+  .update({admin_reply:reply})
+  .eq("id",id);
 
  if(error){alert(error.message);return;}
 
@@ -691,5 +885,6 @@ async function replyMessage(id){
  loadMessages();
 }
 </script>
+
 </body>
 </html>
