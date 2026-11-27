@@ -11,7 +11,7 @@
 body{margin:0;background:#f2f6fb;color:#172b4d;font-family:Arial,sans-serif}
 header{background:#102a43;color:white;padding:18px}
 header h2{margin:0}
-main{max-width:1150px;margin:auto;padding:14px;padding-bottom:100px}
+main{max-width:1150px;margin:auto;padding:12px 12px 100px}
 .panel,.card{background:white;border:1px solid #dce5ef;border-radius:12px;padding:15px;margin:12px 0}
 input,textarea,select{width:100%;padding:12px;border:1px solid #cbd6e2;border-radius:8px;margin:7px 0;font:inherit}
 textarea{min-height:75px}
@@ -20,32 +20,22 @@ button{background:#1769aa;color:white;border:0;border-radius:8px;padding:11px 14
 .danger{background:#c0392b}
 .success{background:#16834a}
 .hide{display:none!important}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce5ef;box-shadow:0 -3px 14px rgba(16,42,67,.12)}
-.nav button{margin:0;min-width:0;padding:10px 2px;border-radius:7px;font-size:12px;white-space:normal;line-height:1.2;background:#e8f0f8;color:#102a43}
-.nav button.active-nav{background:#102a43;color:white}
 .section{display:none}
 .section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .item{border:1px solid #dce5ef;border-radius:9px;padding:12px;margin:9px 0;background:#fff}
 .muted{color:#63758a;font-size:13px}
 .stat{font-size:26px;font-weight:bold;color:#1769aa;margin-top:8px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.row,.topline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.topline{justify-content:space-between}
 .tag{display:inline-block;background:#e8f0f8;padding:5px 9px;border-radius:20px;font-size:12px}
-video{width:100%;background:#111;border-radius:10px}
-a{color:#1769aa;overflow-wrap:anywhere}
-.video-player{width:100%;max-height:65vh;background:#111;border-radius:12px}
-.video-actions{display:flex;gap:8px;flex-wrap:wrap}
-.member-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid #e4eaf1}
-.member-row button{min-width:86px}
-.folder-icon{font-size:28px}
-@media(max-width:500px){
- header h2{font-size:18px}
- main{padding:9px;padding-bottom:95px}
- .nav{gap:2px;padding-left:3px;padding-right:3px}
- .nav button{font-size:10px;padding:9px 1px}
-}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce5ef}
+.nav button{margin:0;padding:10px 2px;font-size:11px;background:#e8f0f8;color:#102a43}
+.nav button.active-nav{background:#102a43;color:white}
+.folder{padding:14px;border:1px solid #dce5ef;border-radius:10px;margin:9px 0;background:white}
+.member-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-bottom:1px solid #e4eaf1}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+@media(max-width:500px){header h2{font-size:18px}.nav button{font-size:9px;padding:9px 1px}}
 </style>
 </head>
 <body>
@@ -56,7 +46,6 @@ a{color:#1769aa;overflow-wrap:anywhere}
 </header>
 
 <main>
-
 <section id="login" class="panel">
 <h2>Admin Login</h2>
 <input id="email" type="email" placeholder="Admin Gmail">
@@ -75,54 +64,43 @@ a{color:#1769aa;overflow-wrap:anywhere}
 <button onclick="logout()" class="secondary">Logout</button>
 </div>
 
-<!-- OVERVIEW -->
 <div id="overview" class="section active">
 <h3>Overview</h3>
-
 <div class="grid">
 <div class="card">Total Students<div class="stat" id="totalStudents">0</div></div>
 <div class="card">Total Courses<div class="stat" id="totalCourses">0</div></div>
 <div class="card">Payments<div class="stat" id="totalPayments">0</div></div>
 <div class="card">Messages<div class="stat" id="totalMessages">0</div></div>
 </div>
-
 <div class="panel">
 <div class="topline">
 <h3>Student Management</h3>
 <button onclick="loadStudents()">Refresh</button>
 </div>
 <input id="studentSearch" placeholder="শিক্ষার্থীর নাম বা Gmail খুঁজুন" oninput="searchStudents()">
-<div id="studentList">Loading students...</div>
+<div id="studentList">Loading...</div>
 </div>
-
 <div id="studentDetails" class="panel hide"></div>
 </div>
 
-<!-- COURSES -->
 <div id="courses" class="section">
 <h3>Courses Management</h3>
-
 <div class="panel">
-<h4>Add New Course</h4>
 <input id="courseTitle" placeholder="Course Name">
 <textarea id="courseDescription" placeholder="Course Details"></textarea>
 <input id="coursePrice" type="number" placeholder="Course Fee">
 <button onclick="addCourse()">Add Course</button>
 </div>
-
 <div id="courseList"></div>
 </div>
 
-<!-- PAYMENTS -->
 <div id="payments" class="section">
 <h3>Payments</h3>
-<div id="paymentList">Loading payments...</div>
+<div id="paymentList">Loading...</div>
 </div>
 
-<!-- CLASS SCHEDULE -->
 <div id="schedule" class="section">
 <h3>Class Schedule</h3>
-
 <div class="panel">
 <input id="classTitle" placeholder="Class Name">
 <input id="classDate" type="datetime-local">
@@ -130,848 +108,425 @@ a{color:#1769aa;overflow-wrap:anywhere}
 <textarea id="classDetails" placeholder="Class Details"></textarea>
 <button onclick="addSchedule()">Save Schedule</button>
 </div>
-
 <div id="scheduleList"></div>
 </div>
 
-<!-- VIDEOS -->
+<!-- YOUTUBE LIVE VIDEO MANAGEMENT -->
 <div id="videos" class="section">
-<h3>Video Management</h3>
+<h3>YouTube Live Class Management</h3>
 
-<!-- FOLDER HOME -->
-<div id="videoHome">
-
-<div class="panel">
-<h4>ভিডিও ফোল্ডার</h4>
-<p class="muted">স্টুডেন্ট অ্যাপের ছয়টি কোর্স এখানে থাকবে। ফোল্ডারে চাপ দিলে ভিডিও পেজ খুলবে।</p>
+<div id="videoHome" class="panel">
+<p class="muted">একটি কোর্স নির্বাচন করে সেই কোর্সের লাইভ ক্লাস পরিচালনা করুন।</p>
 <div id="videoFolders">Loading folders...</div>
 </div>
 
-<!-- URL দিয়ে ভিডিও যোগ -->
-<div class="panel">
-<h4>ভিডিও URL দিয়ে যোগ করুন</h4>
-<select id="videoCourse"></select>
-<select id="folderName">
-<option value="">কোর্স ফোল্ডার নির্বাচন করুন</option>
-<option>Graphic Design</option>
-<option>Digital Marketing</option>
-<option>Web Design</option>
-<option>Data Entry</option>
-<option>Website Development</option>
-<option>Mobile Freelancing</option>
-</select>
-<input id="videoTitle" placeholder="Video Title">
-<input id="videoURL" placeholder="Video URL (HTTPS)">
-<button onclick="addVideo()">Add Video</button>
-<p class="muted">Course-এর নাম এবং Folder-এর নাম একই হতে হবে।</p>
-</div>
-
-</div>
-
-<!-- OPENED FOLDER PAGE -->
 <div id="videoPage" class="hide">
-
 <div class="topline">
 <h3 id="openedFolderName"></h3>
-<button class="secondary" onclick="backToVideoFolders()">← Back to Folders</button>
+<button class="secondary" onclick="backToVideoFolders()">← Back</button>
 </div>
 
-<!-- VIDEO PLAYER -->
-<div id="videoPlayerBox" class="panel"></div>
-
-<!-- ADD VIDEO -->
 <div class="panel">
-<button class="success" onclick="showAddVideo()">＋ Add Video</button>
-
-<div id="addVideoBox" class="hide">
-<div class="video-actions">
-<button class="secondary" onclick="chooseAlbum()">Album</button>
-<button class="secondary" onclick="chooseCamera()">Camera</button>
+<h3>YouTube Live Control</h3>
+<p id="liveStatus" class="tag">লাইভ চলছে না</p>
+<input id="youtubeLiveURL" placeholder="YouTube Live URL">
+<div id="youtubePreview"></div>
+<button class="success" onclick="startYouTubeLive()">লাইভ চালু করুন</button>
+<button class="danger" onclick="stopYouTubeLive()">লাইভ বন্ধ করুন</button>
+<p id="liveMessage" class="muted"></p>
 </div>
 
-<input id="albumVideoInput" class="hide" type="file" accept="video/*" onchange="uploadChosenVideo(this)">
-<input id="cameraVideoInput" class="hide" type="file" accept="video/*" capture="environment" onchange="uploadChosenVideo(this)">
-
-<p id="uploadStatus" class="muted"></p>
-</div>
-</div>
-
-<!-- MEMBERS -->
 <div class="panel">
-<h3>👥 Members</h3>
-<div id="videoMembers">Loading members...</div>
+<h3>👥 Online Students</h3>
+<div id="videoMembers">শিক্ষার্থীদের অপেক্ষায়...</div>
+</div>
+</div>
 </div>
 
-</div>
-
-<!-- LIVE CLASS PANEL: FOLDER OPEN থাকলে HIDE -->
-<div class="panel" id="liveClassPanel">
-<h3>Live Class Control</h3>
-<p id="liveStatus" class="tag">Live is stopped</p>
-<input id="liveURL" placeholder="Live Stream URL (HTTPS)">
-<button class="success" onclick="startLive()">Start Live</button>
-<button class="danger" onclick="stopLive()">Stop Live</button>
-<div id="livePlayer"></div>
-<p class="muted">শিক্ষার্থীদের সাইটে Live চালাতে Student Website-এও stream integration প্রয়োজন।</p>
-</div>
-
-</div>
-
-<!-- MESSAGES -->
 <div id="messages" class="section">
 <h3>Student Messages</h3>
-<div id="messageList">Loading messages...</div>
+<div id="messageList">Loading...</div>
 </div>
 
-<!-- BOTTOM NAVIGATION -->
-<nav class="nav" aria-label="Admin navigation">
+<nav class="nav">
 <button class="active-nav" onclick="tab('overview',this)">Overview</button>
 <button onclick="tab('courses',this)">Courses</button>
 <button onclick="tab('payments',this)">Payments</button>
-<button onclick="tab('schedule',this)">Class Schedule</button>
+<button onclick="tab('schedule',this)">Schedule</button>
 <button onclick="tab('videos',this)">Videos</button>
 <button onclick="tab('messages',this)">Messages</button>
 </nav>
-
 </section>
 </main>
 
 <script>
-/* SUPABASE CONNECTION */
 const SUPABASE_URL="https://mdkdgoytlfqumjfnqrgb.supabase.co";
 const SUPABASE_KEY="sb_publishable_UEkgKpDBAiDh6ojNFp_U2g_dMcVc-Wy";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-/* DATA */
-let students=[];
-let courses=[];
-let videos=[];
-let payments=[];
-let schedules=[];
-let messages=[];
+let students=[],courses=[],payments=[],schedules=[],messages=[];
+let currentFolder="",currentCourseId="";
+let presenceChannel=null;
+let liveRow=null;
 
-let currentFolder="";
-let currentFolderCourseId="";
-
-/* STUDENT APP-এর ছয়টি কোর্স */
-const STUDENT_COURSE_FOLDERS=[
- "Graphic Design",
- "Digital Marketing",
- "Web Design",
- "Data Entry",
- "Website Development",
- "Mobile Freelancing"
+const COURSE_NAMES=[
+"Graphic Design",
+"Digital Marketing",
+"Web Design",
+"Data Entry",
+"Website Development",
+"Mobile Freelancing"
 ];
 
-/* SECURITY HELPERS */
-function esc(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
-function safeURL(value){
- try{
-  const u=new URL(value);
-  return u.protocol==="https:"?u.href:"";
- }catch{
-  return "";
- }
+function getYouTubeId(url){
+try{
+const u=new URL(url);
+let id="";
+if(u.hostname.includes("youtu.be")) id=u.pathname.slice(1);
+else if(u.searchParams.get("v")) id=u.searchParams.get("v");
+else{
+const m=u.pathname.match(/\/(?:live|embed|shorts)\/([^/?]+)/);
+if(m)id=m[1];
+}
+return /^[a-zA-Z0-9_-]{11}$/.test(id)?id:"";
+}catch{return "";}
 }
 
-/* NAVIGATION */
 function tab(name,button){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+document.getElementById(name).classList.add("active");
+document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active-nav"));
+if(button)button.classList.add("active-nav");
 
- document.getElementById(name).classList.add("active");
-
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active-nav"));
-
- if(button)button.classList.add("active-nav");
-
- if(name==="overview")loadStudents();
- if(name==="courses")loadCourses();
- if(name==="payments")loadPayments();
- if(name==="schedule")loadSchedules();
-
- if(name==="videos"){
-  loadCourses().then(()=>loadVideos());
- }
-
- if(name==="messages")loadMessages();
-
- window.scrollTo({top:0,behavior:"smooth"});
+if(name==="overview")loadStudents();
+if(name==="courses")loadCourses();
+if(name==="payments")loadPayments();
+if(name==="schedule")loadSchedules();
+if(name==="videos")loadVideoFolders();
+if(name==="messages")loadMessages();
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* LOGIN */
 async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const msg=document.getElementById("loginMsg");
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const msg=document.getElementById("loginMsg");
+if(!email||!password){msg.textContent="Gmail এবং Password দিন।";return;}
+msg.textContent="Login হচ্ছে...";
 
- if(!email||!password){
-  msg.textContent="Gmail এবং Password দিন।";
-  return;
- }
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){msg.textContent=error.message;return;}
 
- msg.textContent="Login হচ্ছে...";
+const {data:isAdmin,error:adminError}=await db.rpc("is_admin");
+if(adminError||isAdmin!==true){
+await db.auth.signOut();
+msg.textContent="এই অ্যাকাউন্ট Admin হিসেবে অনুমোদিত নয়।";
+return;
+}
 
- const {data,error}=await db.auth.signInWithPassword({
-  email,password
- });
-
- if(error){
-  msg.textContent=error.message;
-  return;
- }
-
- const {data:isAdmin,error:adminError}=await db.rpc("is_admin");
-
- if(adminError||isAdmin!==true){
-  await db.auth.signOut();
-  msg.textContent="এই অ্যাকাউন্ট Admin হিসেবে অনুমোদিত নয়।";
-  return;
- }
-
- document.getElementById("login").classList.add("hide");
- document.getElementById("dashboard").classList.remove("hide");
- document.getElementById("adminEmail").textContent=data.user.email;
-
- await loadAll();
+document.getElementById("login").classList.add("hide");
+document.getElementById("dashboard").classList.remove("hide");
+document.getElementById("adminEmail").textContent=data.user.email;
+await loadAll();
 }
 
 async function logout(){
- await db.auth.signOut();
- location.reload();
+await leavePresence();
+await db.auth.signOut();
+location.reload();
 }
 
-/* DATABASE */
 async function getRows(table){
- const {data,error}=await db.from(table).select("*").limit(300);
-
- if(error){
-  console.error(table,error);
-  return [];
- }
-
- return data||[];
+const {data,error}=await db.from(table).select("*").limit(300);
+if(error){console.warn(table,error.message);return [];}
+return data||[];
 }
 
-/* LOAD ALL */
 async function loadAll(){
- await loadStudents();
- await loadCourses();
- await loadPayments();
- await loadSchedules();
- await loadVideos();
- await loadMessages();
+await loadStudents();
+await loadCourses();
+await loadPayments();
+await loadSchedules();
+await loadMessages();
+await loadVideoFolders();
 }
 
-/* STUDENTS */
 async function loadStudents(){
- students=await getRows("students");
-
- document.getElementById("totalStudents").textContent=students.length;
-
- document.getElementById("studentList").innerHTML=students.map(s=>`
-  <div class="item studentItem">
-   <div class="topline">
-    <b>${esc(s.name||"Unnamed Student")}</b>
-    <span class="tag">${esc(s.email||"No Gmail")}</span>
-   </div>
-   <p>Phone: ${esc(s.phone||"Not provided")}</p>
-   <p class="muted">Registration: ${esc(s.created_at||"Not available")}</p>
-   <button onclick="showStudent('${esc(s.id)}')">View Student</button>
-  </div>
- `).join("")||"এখনো কোনো শিক্ষার্থীর তথ্য পাওয়া যায়নি।";
+students=await getRows("students");
+document.getElementById("totalStudents").textContent=students.length;
+document.getElementById("studentList").innerHTML=students.map(s=>`
+<div class="item studentItem">
+<b>${esc(s.name||"Student")}</b>
+<p>${esc(s.email||"")}</p>
+<p>Phone: ${esc(s.phone||"Not provided")}</p>
+<button onclick="showStudent('${esc(s.id)}')">View Student</button>
+</div>`).join("")||"শিক্ষার্থীর তথ্য পাওয়া যায়নি।";
 }
 
 function searchStudents(){
- const q=document.getElementById("studentSearch").value.toLowerCase();
-
- document.querySelectorAll(".studentItem").forEach(el=>{
-  el.style.display=el.innerText.toLowerCase().includes(q)?"":"none";
- });
+const q=document.getElementById("studentSearch").value.toLowerCase();
+document.querySelectorAll(".studentItem").forEach(x=>{
+x.style.display=x.innerText.toLowerCase().includes(q)?"":"none";
+});
 }
 
 async function showStudent(id){
- const s=students.find(x=>String(x.id)===String(id));
-
- if(!s)return;
-
- const box=document.getElementById("studentDetails");
- box.classList.remove("hide");
-
- let accessRows=[];
-
- const result=await db.from("student_courses")
-  .select("*")
-  .eq("student_id",id);
-
- if(!result.error)accessRows=result.data||[];
-
- box.innerHTML=`
-  <div class="topline">
-   <h3>Student Profile</h3>
-   <button class="secondary" onclick="closeStudent()">Close</button>
-  </div>
-
-  <div class="item">
-   <b>${esc(s.name)}</b>
-   <p>Gmail: ${esc(s.email)}</p>
-   <p>Phone: ${esc(s.phone)}</p>
-   <p>Registration: ${esc(s.created_at)}</p>
-  </div>
-
-  <h4>Course Access</h4>
-
-  ${courses.map(c=>{
-   const a=accessRows.find(x=>String(x.course_id)===String(c.id));
-   const unlocked=a?a.is_unlocked:false;
-
-   return `
-    <div class="item">
-     <b>${esc(c.title)}</b>
-     <p>Access: ${unlocked?"Unlocked":"Blocked / Not assigned"}</p>
-     <button class="success" onclick="setCourseAccess('${esc(id)}','${esc(c.id)}',true)">Unlock</button>
-     <button class="danger" onclick="setCourseAccess('${esc(id)}','${esc(c.id)}',false)">Block</button>
-    </div>
-   `;
-  }).join("")||"আগে Course তৈরি করুন।"}
-
-  <p class="muted">Block করলে payment record মুছে যায় না।</p>
- `;
-
- box.scrollIntoView({behavior:"smooth"});
+const s=students.find(x=>String(x.id)===String(id));
+if(!s)return;
+const box=document.getElementById("studentDetails");
+box.classList.remove("hide");
+const {data:accessRows}=await db.from("student_courses").select("*").eq("student_id",id);
+box.innerHTML=`
+<div class="topline"><h3>Student Profile</h3><button class="secondary" onclick="closeStudent()">Close</button></div>
+<b>${esc(s.name||"Student")}</b>
+<p>Gmail: ${esc(s.email)}</p>
+<p>Phone: ${esc(s.phone)}</p>
+<h4>Course Access</h4>
+${courses.map(c=>{
+const a=(accessRows||[]).find(x=>String(x.course_id)===String(c.id));
+return `<div class="item"><b>${esc(c.title)}</b>
+<p>Access: ${a?.is_unlocked?"Unlocked":"Blocked"}</p>
+<button class="success" onclick="setCourseAccess('${esc(id)}','${esc(c.id)}',true)">Unlock</button>
+<button class="danger" onclick="setCourseAccess('${esc(id)}','${esc(c.id)}',false)">Block</button>
+</div>`;
+}).join("")}`;
 }
 
-function closeStudent(){
- document.getElementById("studentDetails").classList.add("hide");
-}
+function closeStudent(){document.getElementById("studentDetails").classList.add("hide");}
 
 async function setCourseAccess(studentId,courseId,unlocked){
- const {error}=await db.from("student_courses").upsert({
-  student_id:studentId,
-  course_id:courseId,
-  is_unlocked:unlocked
- },{onConflict:"student_id,course_id"});
-
- if(error){
-  alert("Course access update হয়নি: "+error.message);
-  return;
- }
-
- alert(unlocked?"Course Unlocked":"Course Blocked");
- showStudent(studentId);
+const {error}=await db.from("student_courses").upsert({
+student_id:studentId,course_id:courseId,is_unlocked:unlocked
+},{onConflict:"student_id,course_id"});
+if(error){alert(error.message);return;}
+alert(unlocked?"Course Unlocked":"Course Blocked");
+showStudent(studentId);
 }
 
-/* COURSES */
 async function loadCourses(){
- courses=await getRows("courses");
-
- document.getElementById("totalCourses").textContent=courses.length;
-
- document.getElementById("courseList").innerHTML=courses.map(c=>`
-  <div class="item">
-   <b>${esc(c.title)}</b>
-   <p>${esc(c.description)}</p>
-   <p>Course Fee: ৳${esc(c.price)}</p>
-   <button class="danger" onclick="deleteCourse('${esc(c.id)}')">Delete Course</button>
-  </div>
- `).join("")||"No courses found";
-
- document.getElementById("videoCourse").innerHTML=
-  `<option value="">Course নির্বাচন করুন</option>`+
-  courses.map(c=>
-   `<option value="${esc(c.id)}">${esc(c.title)}</option>`
-  ).join("");
+courses=await getRows("courses");
+document.getElementById("totalCourses").textContent=courses.length;
+document.getElementById("courseList").innerHTML=courses.map(c=>`
+<div class="item"><b>${esc(c.title)}</b>
+<p>${esc(c.description)}</p><p>Fee: ৳${esc(c.price)}</p>
+<button class="danger" onclick="deleteCourse('${esc(c.id)}')">Delete Course</button></div>
+`).join("")||"No courses found";
 }
 
 async function addCourse(){
- const title=document.getElementById("courseTitle").value.trim();
- const description=document.getElementById("courseDescription").value.trim();
- const price=Number(document.getElementById("coursePrice").value);
-
- if(!title||!Number.isFinite(price)||price<0){
-  alert("Course Name এবং সঠিক Fee দিন।");
-  return;
- }
-
- const {error}=await db.from("courses").insert({
-  title,description,price,is_active:true
- });
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- alert("Course Added");
-
- document.getElementById("courseTitle").value="";
- document.getElementById("courseDescription").value="";
- document.getElementById("coursePrice").value="";
-
- await loadCourses();
+const title=document.getElementById("courseTitle").value.trim();
+const description=document.getElementById("courseDescription").value.trim();
+const price=Number(document.getElementById("coursePrice").value);
+if(!title||!Number.isFinite(price)||price<0){alert("Course Name এবং সঠিক Fee দিন।");return;}
+const {error}=await db.from("courses").insert({title,description,price,is_active:true});
+if(error){alert(error.message);return;}
+alert("Course Added");
+document.getElementById("courseTitle").value="";
+document.getElementById("courseDescription").value="";
+document.getElementById("coursePrice").value="";
+await loadCourses();
 }
 
 async function deleteCourse(id){
- if(!confirm("এই Course মুছে ফেলতে চান?"))return;
-
- const {error}=await db.from("courses").delete().eq("id",id);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- await loadCourses();
+if(!confirm("এই Course মুছে ফেলতে চান?"))return;
+const {error}=await db.from("courses").delete().eq("id",id);
+if(error){alert(error.message);return;}
+await loadCourses();
 }
 
-/* PAYMENTS */
 async function loadPayments(){
- payments=await getRows("payment_submissions");
-
- document.getElementById("totalPayments").textContent=payments.length;
-
- document.getElementById("paymentList").innerHTML=payments.map(p=>`
-  <div class="item">
-   <b>${esc(p.student_name||"Student")}</b>
-   <p>Course: ${esc(p.course_title)}</p>
-   <p>Amount: ৳${esc(p.amount)}</p>
-   <p>Status: <span class="tag">${esc(p.status)}</span></p>
-   <button class="success" onclick="paymentStatus('${esc(p.id)}','approved')">Approve</button>
-   <button class="danger" onclick="paymentStatus('${esc(p.id)}','rejected')">Reject</button>
-  </div>
- `).join("")||"No payment submissions";
+payments=await getRows("payment_submissions");
+document.getElementById("totalPayments").textContent=payments.length;
+document.getElementById("paymentList").innerHTML=payments.map(p=>`
+<div class="item"><b>${esc(p.student_name||"Student")}</b>
+<p>Course: ${esc(p.course_title)}</p><p>Amount: ৳${esc(p.amount)}</p>
+<p>Status: ${esc(p.status)}</p>
+<button class="success" onclick="paymentStatus('${esc(p.id)}','approved')">Approve</button>
+<button class="danger" onclick="paymentStatus('${esc(p.id)}','rejected')">Reject</button></div>
+`).join("")||"No payment submissions";
 }
 
 async function paymentStatus(id,status){
- const {error}=await db.from("payment_submissions")
-  .update({status})
-  .eq("id",id);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- await loadPayments();
+const {error}=await db.from("payment_submissions").update({status}).eq("id",id);
+if(error){alert(error.message);return;}
+await loadPayments();
 }
 
-/* CLASS SCHEDULE */
 async function addSchedule(){
- const title=document.getElementById("classTitle").value.trim();
- const date=document.getElementById("classDate").value;
- const link=document.getElementById("classLink").value.trim();
- const details=document.getElementById("classDetails").value.trim();
-
- if(!title||!date){
-  alert("Class Name এবং Date দিন।");
-  return;
- }
-
- if(link&&!safeURL(link)){
-  alert("Meeting Link অবশ্যই HTTPS হতে হবে।");
-  return;
- }
-
- const {error}=await db.from("class_schedules").insert({
-  title,
-  schedule_at:new Date(date).toISOString(),
-  meeting_link:link,
-  details
- });
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- alert("Schedule Saved");
- await loadSchedules();
+const title=document.getElementById("classTitle").value.trim();
+const date=document.getElementById("classDate").value;
+const link=document.getElementById("classLink").value.trim();
+const details=document.getElementById("classDetails").value.trim();
+if(!title||!date){alert("Class Name এবং Date দিন।");return;}
+if(link&&!/^https:\/\//i.test(link)){alert("Meeting Link HTTPS হতে হবে।");return;}
+const {error}=await db.from("class_schedules").insert({
+title,schedule_at:new Date(date).toISOString(),meeting_link:link,details
+});
+if(error){alert(error.message);return;}
+alert("Schedule Saved");
+await loadSchedules();
 }
 
 async function loadSchedules(){
- schedules=await getRows("class_schedules");
-
- document.getElementById("scheduleList").innerHTML=schedules.map(s=>`
-  <div class="item">
-   <b>${esc(s.title)}</b>
-   <p>${esc(s.schedule_at)}</p>
-   <p>${esc(s.details)}</p>
-   ${safeURL(s.meeting_link)?
-    `<a href="${safeURL(s.meeting_link)}" target="_blank" rel="noopener">Meeting Link</a>`:""}
-  </div>
- `).join("")||"No class schedule";
+schedules=await getRows("class_schedules");
+document.getElementById("scheduleList").innerHTML=schedules.map(s=>`
+<div class="item"><b>${esc(s.title)}</b>
+<p>${esc(s.schedule_at)}</p><p>${esc(s.details)}</p>
+${s.meeting_link?`<a href="${esc(s.meeting_link)}" target="_blank" rel="noopener">Meeting Link</a>`:""}
+</div>`).join("")||"No class schedule";
 }
 
-/* VIDEO MANAGEMENT */
-
-/* URL দিয়ে ভিডিও যোগ */
-async function addVideo(){
- const course_id=document.getElementById("videoCourse").value;
- const folder_name=document.getElementById("folderName").value;
- const title=document.getElementById("videoTitle").value.trim();
- const video_url=document.getElementById("videoURL").value.trim();
-
- if(!course_id||!folder_name||!title||!safeURL(video_url)){
-  alert("Course, Folder, Title এবং HTTPS URL দিন।");
-  return;
- }
-
- const selectedCourse=courses.find(c=>String(c.id)===String(course_id));
-
- if(!selectedCourse||
-  selectedCourse.title.trim().toLowerCase()!==folder_name.toLowerCase()){
-  alert("Course-এর নাম এবং Folder-এর নাম একই হতে হবে।");
-  return;
- }
-
- const {error}=await db.from("course_videos").insert({
-  course_id,
-  folder_name,
-  title,
-  video_url
- });
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- document.getElementById("videoTitle").value="";
- document.getElementById("videoURL").value="";
-
- alert("ভিডিও যোগ হয়েছে।");
-
- await loadVideos();
+/* YOUTUBE LIVE FOLDERS */
+async function loadVideoFolders(){
+await loadCourses();
+const host=document.getElementById("videoFolders");
+host.innerHTML=COURSE_NAMES.map(name=>{
+const c=courses.find(x=>(x.title||"").trim().toLowerCase()===name.toLowerCase());
+return `<div class="folder">
+<div class="topline"><b>📁 ${esc(name)}</b>
+<button onclick="openFolder('${esc(c?.id||"")}','${esc(name)}')">Open Folder</button>
+</div>
+</div>`;
+}).join("");
+document.getElementById("videoHome").classList.remove("hide");
+document.getElementById("videoPage").classList.add("hide");
 }
 
-/* SIX FOLDERS DISPLAY */
-async function loadVideos(){
- videos=await getRows("course_videos");
-
- const folderHTML=STUDENT_COURSE_FOLDERS.map(name=>{
-  const course=courses.find(c=>
-   String(c.title||"").trim().toLowerCase()===name.toLowerCase()
-  );
-
-  const courseId=course?String(course.id):"missing";
-
-  const items=course?
-   videos.filter(v=>String(v.course_id)===courseId):[];
-
-  const key=courseId+"::"+name;
-
-  return `
-   <div class="item">
-    <div class="topline">
-     <b><span class="folder-icon">📁</span> ${esc(name)}</b>
-     <span class="tag">${items.length} videos</span>
-    </div>
-
-    <p class="muted">
-     ${course?
-      "এই কোর্সের ভিডিও এখানে থাকবে।":
-      "এই নামের Course এখনো Courses Management-এ তৈরি করা হয়নি।"}
-    </p>
-
-    <button onclick="openFolder('${encodeURIComponent(key)}')">
-     Open Folder
-    </button>
-   </div>
-  `;
- }).join("");
-
- document.getElementById("videoFolders").innerHTML=folderHTML;
-
- document.getElementById("videoHome").classList.remove("hide");
- document.getElementById("videoPage").classList.add("hide");
- document.getElementById("liveClassPanel").classList.remove("hide");
+async function openFolder(courseId,name){
+if(!courseId){alert("এই কোর্সটি Courses Management-এ নেই। আগে কোর্স তৈরি করুন।");return;}
+await leavePresence();
+currentCourseId=String(courseId);
+currentFolder=name;
+document.getElementById("videoHome").classList.add("hide");
+document.getElementById("videoPage").classList.remove("hide");
+document.getElementById("openedFolderName").textContent="📁 "+name;
+document.getElementById("youtubeLiveURL").value="";
+document.getElementById("youtubePreview").innerHTML="";
+document.getElementById("liveMessage").textContent="";
+await refreshActiveLive();
+await joinAdminPresence();
 }
 
-/* OPEN FOLDER */
-async function openFolder(encodedKey){
- const parts=decodeURIComponent(encodedKey).split("::");
-
- currentFolderCourseId=parts.shift();
- currentFolder=parts.join("::");
-
- document.getElementById("videoHome").classList.add("hide");
- document.getElementById("videoPage").classList.remove("hide");
-
- /* Folder open হলে Live Class Control hide */
- document.getElementById("liveClassPanel").classList.add("hide");
-
- document.getElementById("openedFolderName").textContent="📁 "+currentFolder;
-
- const box=document.getElementById("videoPlayerBox");
- box.classList.remove("hide");
- box.innerHTML="";
-
- document.getElementById("addVideoBox").classList.add("hide");
-
- if(currentFolderCourseId==="missing"){
-  box.innerHTML=`
-   <p>এই কোর্সের ভিডিও যোগ করতে আগে Courses Management-এ একই নামের Course তৈরি করুন।</p>
-  `;
- }else{
-  const first=videos.find(v=>
-   String(v.course_id)===currentFolderCourseId&&
-   (v.folder_name||"")===currentFolder
-  );
-
-  if(first){
-   playVideo(first.id);
-  }else{
-   box.innerHTML=`
-    <p>এই ফোল্ডারে এখনো কোনো ভিডিও নেই।</p>
-    <p class="muted">Add Video চাপ দিয়ে এই ফোল্ডারে ভিডিও যোগ করুন।</p>
-   `;
-  }
- }
-
- await loadVideoMembers();
-}
-
-/* BACK TO FOLDERS */
 function backToVideoFolders(){
- document.getElementById("videoPage").classList.add("hide");
- document.getElementById("videoHome").classList.remove("hide");
- document.getElementById("liveClassPanel").classList.remove("hide");
-
- document.getElementById("addVideoBox").classList.add("hide");
-
- window.scrollTo({top:0,behavior:"smooth"});
+leavePresence();
+document.getElementById("videoPage").classList.add("hide");
+document.getElementById("videoHome").classList.remove("hide");
 }
 
-/* ADD VIDEO BUTTON */
-function showAddVideo(){
- if(!currentFolderCourseId||currentFolderCourseId==="missing"){
-  alert("এই ফোল্ডারে ভিডিও যোগ করার আগে Courses Management-এ একই নামের Course তৈরি করুন।");
-  return;
- }
-
- document.getElementById("addVideoBox").classList.remove("hide");
+async function refreshActiveLive(){
+const {data,error}=await db.from("active_class_live").select("*").eq("id",1).maybeSingle();
+if(error){document.getElementById("liveMessage").textContent="Live table পড়া যায়নি: "+error.message;return;}
+liveRow=data;
+if(data && String(data.course_id)===currentCourseId && data.is_live){
+document.getElementById("liveStatus").textContent="LIVE চলছে";
+document.getElementById("youtubeLiveURL").value=data.youtube_url;
+previewYouTubeLive();
+}else{
+document.getElementById("liveStatus").textContent="লাইভ চলছে না";
+document.getElementById("youtubePreview").innerHTML="";
+}
 }
 
-function chooseAlbum(){
- document.getElementById("albumVideoInput").click();
+function previewYouTubeLive(){
+const url=document.getElementById("youtubeLiveURL").value.trim();
+const id=getYouTubeId(url);
+document.getElementById("youtubePreview").innerHTML=id?
+`<iframe src="https://www.youtube.com/embed/${id}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:
+"";
 }
 
-function chooseCamera(){
- document.getElementById("cameraVideoInput").click();
+async function startYouTubeLive(){
+const url=document.getElementById("youtubeLiveURL").value.trim();
+const videoId=getYouTubeId(url);
+if(!videoId){alert("সঠিক YouTube Live URL দিন।");return;}
+if(!currentCourseId){alert("আগে একটি Course Folder খুলুন।");return;}
+const {error}=await db.from("active_class_live").upsert({
+id:1,
+course_id:Number(currentCourseId),
+folder_name:currentFolder,
+youtube_url:url,
+youtube_video_id:videoId,
+is_live:true,
+updated_at:new Date().toISOString()
+},{onConflict:"id"});
+if(error){document.getElementById("liveMessage").textContent="লাইভ চালু হয়নি: "+error.message;return;}
+document.getElementById("liveStatus").textContent="LIVE চলছে";
+document.getElementById("liveMessage").textContent="এই কোর্সের লাইভ তথ্য সংরক্ষিত হয়েছে। শিক্ষার্থীরা পেজ রিফ্রেশ/Realtime update পেলে দেখতে পারবে।";
+previewYouTubeLive();
 }
 
-/* UPLOAD VIDEO FROM PHONE */
-async function uploadChosenVideo(input){
- const file=input.files&&input.files[0];
-
- if(!file)return;
-
- if(!currentFolderCourseId||currentFolderCourseId==="missing"){
-  alert("এই ফোল্ডারে ভিডিও যোগ করার আগে Courses Management-এ একই নামের Course তৈরি করুন।");
-  input.value="";
-  return;
- }
-
- if(!file.type.startsWith("video/")){
-  alert("একটি ভিডিও ফাইল নির্বাচন করুন।");
-  input.value="";
-  return;
- }
-
- const status=document.getElementById("uploadStatus");
- status.textContent="ভিডিও আপলোড হচ্ছে...";
-
- try{
-  const ext=(file.name.split(".").pop()||"mp4")
-   .replace(/[^a-zA-Z0-9]/g,"");
-
-  const path=
-   currentFolderCourseId+"/"+
-   Date.now()+"-"+
-   crypto.randomUUID()+"."+
-   ext;
-
-  const {error:upErr}=await db.storage
-   .from("course-videos")
-   .upload(path,file,{
-    upsert:false,
-    contentType:file.type
-   });
-
-  if(upErr)throw upErr;
-
-  const {data}=db.storage
-   .from("course-videos")
-   .getPublicUrl(path);
-
-  const {error:rowErr}=await db.from("course_videos").insert({
-   course_id:currentFolderCourseId,
-   folder_name:currentFolder,
-   title:file.name,
-   video_url:data.publicUrl
-  });
-
-  if(rowErr)throw rowErr;
-
-  status.textContent="ভিডিও আপলোড সম্পন্ন হয়েছে।";
-
-  await loadVideos();
-
-  await openFolder(
-   encodeURIComponent(currentFolderCourseId+"::"+currentFolder)
-  );
-
- }catch(e){
-  status.textContent="আপলোড হয়নি: "+(e.message||"Unknown error");
- }
-
- input.value="";
+async function stopYouTubeLive(){
+if(!confirm("এই কোর্সের লাইভ বন্ধ করবেন?"))return;
+const {error}=await db.from("active_class_live").update({
+is_live:false,updated_at:new Date().toISOString()
+}).eq("id",1).eq("course_id",Number(currentCourseId));
+if(error){alert("লাইভ বন্ধ হয়নি: "+error.message);return;}
+document.getElementById("liveStatus").textContent="লাইভ বন্ধ";
+document.getElementById("youtubePreview").innerHTML="";
+document.getElementById("liveMessage").textContent="লাইভ বন্ধ করা হয়েছে।";
 }
 
-/* PLAY VIDEO */
-function playVideo(id){
- const v=videos.find(x=>String(x.id)===String(id));
-
- if(!v)return;
-
- const url=safeURL(v.video_url);
-
- if(!url){
-  alert("ভিডিও URL সঠিক নয়।");
-  return;
- }
-
- const box=document.getElementById("videoPlayerBox");
-
- box.classList.remove("hide");
-
- const isFile=/\.(mp4|webm|ogg)(\?.*)?$/i.test(url);
-
- box.innerHTML=
-  `<h3>${esc(v.title)}</h3>`+
-  (isFile?
-   `<video class="video-player" controls playsinline src="${esc(url)}"></video>`:
-   `<p><a href="${esc(url)}" target="_blank" rel="noopener">ভিডিও চালু করুন</a></p>`
-  );
+async function joinAdminPresence(){
+const host=document.getElementById("videoMembers");
+host.textContent="অনলাইন শিক্ষার্থী খোঁজা হচ্ছে...";
+presenceChannel=db.channel("class-presence-"+currentCourseId,{
+config:{presence:{key:"admin-"+currentCourseId}}
+});
+presenceChannel
+.on("presence",{event:"sync"},renderAdminPresence)
+.subscribe();
 }
 
-/* MEMBERS AND MIC CONTROL */
-async function loadVideoMembers(){
- const host=document.getElementById("videoMembers");
-
- host.textContent="Loading members...";
-
- const rows=await getRows("students");
-
- host.innerHTML=rows.map(st=>{
-  const sid=String(st.id||st.user_id||"");
-  const enabled=st.mic_enabled!==false;
-
-  return `
-   <div class="member-row">
-    <span>
-     <b>${esc(st.name||st.email||"Student")}</b><br>
-     <small>${esc(st.email||"")}</small>
-    </span>
-
-    <button class="${enabled?"success":"danger"}"
-     onclick="setStudentMic('${esc(sid)}',${!enabled})">
-     ${enabled?"Mic ON":"Mic OFF"}
-    </button>
-   </div>
-  `;
- }).join("")||"কোনো Member পাওয়া যায়নি।";
+function renderAdminPresence(){
+if(!presenceChannel)return;
+const state=presenceChannel.presenceState();
+const people=[];
+Object.values(state).forEach(entries=>{
+(entries||[]).forEach(p=>{
+if(!p.is_admin)people.push(p);
+});
+});
+document.getElementById("videoMembers").innerHTML=people.map(p=>`
+<div class="member-row"><span>👤 ${esc(p.name||"Student")}</span>
+<span class="tag">Online</span></div>
+`).join("")||"এখনো কোনো শিক্ষার্থী অনলাইনে নেই।";
 }
 
-async function setStudentMic(studentId,enabled){
- if(!confirm("এই শিক্ষার্থীর মাইক "+(enabled?"ON":"OFF")+" করার নির্দেশ পাঠাবেন?")){
-  return;
- }
-
- const {error}=await db.from("students")
-  .update({mic_enabled:enabled})
-  .eq("id",studentId);
-
- if(error){
-  alert("Mic control update হয়নি: "+error.message+
-   "\nStudents টেবিলে mic_enabled কলাম এবং Student Website-এ Realtime listener প্রয়োজন।");
-  return;
- }
-
- alert(
-  "Mic status সংরক্ষণ হয়েছে। Student Website-এ remote mic control integration না থাকলে মাইক বাস্তবে বন্ধ হবে না।"
- );
-
- await loadVideoMembers();
+async function leavePresence(){
+if(presenceChannel){
+const ch=presenceChannel;
+presenceChannel=null;
+await db.removeChannel(ch);
 }
-
-/* LIVE CLASS */
-function startLive(){
- const url=document.getElementById("liveURL").value.trim();
-
- if(!safeURL(url)){
-  alert("সঠিক HTTPS Live URL দিন।");
-  return;
- }
-
- document.getElementById("liveStatus").textContent="LIVE";
-
- document.getElementById("livePlayer").innerHTML=
-  `<p><a href="${esc(safeURL(url))}" target="_blank" rel="noopener">Open Live Stream</a></p>`;
-}
-
-function stopLive(){
- document.getElementById("liveStatus").textContent="Live is stopped";
- document.getElementById("livePlayer").innerHTML="";
 }
 
 /* MESSAGES */
 async function loadMessages(){
- messages=await getRows("messages");
-
- document.getElementById("totalMessages").textContent=messages.length;
-
- document.getElementById("messageList").innerHTML=messages.map(m=>`
-  <div class="item">
-   <p><b>Student ID:</b> ${esc(m.user_id)}</p>
-   <p><b>Message:</b> ${esc(m.message)}</p>
-   <p><b>Admin Reply:</b> ${esc(m.admin_reply||"No reply yet")}</p>
-
-   <textarea id="reply-${esc(m.id)}" placeholder="Write your reply"></textarea>
-
-   <button onclick="replyMessage('${esc(m.id)}')">Send Reply</button>
-  </div>
- `).join("")||"No student messages";
+messages=await getRows("messages");
+document.getElementById("totalMessages").textContent=messages.length;
+document.getElementById("messageList").innerHTML=messages.map(m=>`
+<div class="item">
+<p><b>Student ID:</b> ${esc(m.user_id)}</p>
+<p><b>Message:</b> ${esc(m.message)}</p>
+<p><b>Admin Reply:</b> ${esc(m.admin_reply||"No reply yet")}</p>
+<textarea id="reply-${esc(m.id)}" placeholder="Write your reply"></textarea>
+<button onclick="replyMessage('${esc(m.id)}')">Send Reply</button>
+</div>`).join("")||"No student messages";
 }
 
 async function replyMessage(id){
- const reply=document.getElementById("reply-"+id).value.trim();
-
- if(!reply){
-  alert("Reply লিখুন।");
-  return;
- }
-
- const {error}=await db.from("messages")
-  .update({admin_reply:reply})
-  .eq("id",id);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- alert("Reply saved");
- await loadMessages();
+const reply=document.getElementById("reply-"+id).value.trim();
+if(!reply){alert("Reply লিখুন।");return;}
+const {error}=await db.from("messages").update({admin_reply:reply}).eq("id",id);
+if(error){alert(error.message);return;}
+alert("Reply saved");
+await loadMessages();
 }
 </script>
 </body>
