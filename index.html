@@ -276,7 +276,8 @@ const db = window.supabase.createClient(
 let courses = [];
 let students = [];
 let payments = [];
-let schedules = [];
+let schedules = [];  let currentScheduleCourseId = null;
+let editingScheduleId = null;
 let currentStudentId = null;
 let currentCourseId = null;
 let recorder = null;
