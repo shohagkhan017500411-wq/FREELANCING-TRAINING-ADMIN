@@ -590,34 +590,174 @@ async function paymentStatus(id, status) {
 }
 
 async function addSchedule() {
-  const title = document.getElementById("classTitle").value.trim();
-  const date = document.getElementById("classDate").value;
-  const link = document.getElementById("classLink").value.trim();
-  const details = document.getElementById("classDetails").value.trim();
+function renderScheduleCourses() {
+  const box = document.getElementById("scheduleCourseList");
+  if (!box) return;
 
-  if (!title || !date) {
-    alert("ক্লাসের নাম ও তারিখ দিন।");
+  box.innerHTML = "";
+
+  if (!courses.length) {
+    box.textContent = "কোনো কোর্স পাওয়া যায়নি।";
     return;
   }
 
-  const { error } = await db.from("class_schedules").insert({
-    title,
-    class_date: date,
-    meeting_link: link,
-    details
+  courses.forEach(course => {
+    const btn = document.createElement("button");
+    btn.className = "secondary";
+    btn.style.display = "block";
+    btn.style.width = "100%";
+    btn.style.marginBottom = "10px";
+    btn.textContent = course.title || "Course";
+
+    btn.onclick = () => openScheduleCourse(course.id);
+    box.appendChild(btn);
   });
+}
+
+async function openScheduleCourse(courseId) {
+  currentScheduleCourseId = courseId;
+  editingScheduleId = null;
+
+  const course = courses.find(c => String(c.id) === String(courseId));
+
+  document.getElementById("scheduleCourseTitle").textContent =
+    (course?.title || "Course") + " — Class Schedule";
+
+  document.getElementById("scheduleFolders").style.display = "none";
+  document.getElementById("scheduleEditor").style.display = "block";
+
+  document.getElementById("classDate").value = "";
+  document.getElementById("classStartTime").value = "";
+  document.getElementById("classEndTime").value = "";
+
+  const saveBtn = document.querySelector(
+    '#scheduleEditor button[onclick="addSchedule()"]'
+  );
+  if (saveBtn) saveBtn.textContent = "Save Schedule";
+
+  await loadSchedules();
+}
+
+function backToScheduleFolders() {
+  currentScheduleCourseId = null;
+  editingScheduleId = null;
+
+  document.getElementById("scheduleEditor").style.display = "none";
+  document.getElementById("scheduleFolders").style.display = "block";
+
+  renderScheduleCourses();
+}
+
+async function addSchedule() {
+  if (!currentScheduleCourseId) {
+    alert("আগে একটি কোর্স নির্বাচন করুন।");
+    return;
+  }
+
+  const date = document.getElementById("classDate").value;
+  const startTime = document.getElementById("classStartTime").value;
+  const endTime = document.getElementById("classEndTime").value;
+
+  if (!date || !startTime || !endTime) {
+    alert("তারিখ, শুরু ও শেষের সময় দিন।");
+    return;
+  }
+
+  if (endTime <= startTime) {
+    alert("শেষের সময় শুরুর সময়ের পরে হতে হবে।");
+    return;
+  }
+
+  const scheduleData = {
+    course_id: currentScheduleCourseId,
+    title: "Class Schedule",
+    class_date: date,
+    start_time: startTime,
+    end_time: endTime
+  };
+
+  let result;
+
+  if (editingScheduleId) {
+    result = await db
+      .from("class_schedules")
+      .update(scheduleData)
+      .eq("id", editingScheduleId);
+  } else {
+    result = await db
+      .from("class_schedules")
+      .insert(scheduleData);
+  }
+
+  if (result.error) {
+    alert(result.error.message);
+    return;
+  }
+
+  editingScheduleId = null;
+
+  document.getElementById("classDate").value = "";
+  document.getElementById("classStartTime").value = "";
+  document.getElementById("classEndTime").value = "";
+
+  const saveBtn = document.querySelector(
+    '#scheduleEditor button[onclick="addSchedule()"]'
+  );
+  if (saveBtn) saveBtn.textContent = "Save Schedule";
+
+  alert("Schedule saved successfully!");
+  await loadSchedules();
+}
+
+async function editSchedule(id) {
+  const schedule = schedules.find(s => String(s.id) === String(id));
+  if (!schedule) return;
+
+  editingScheduleId = schedule.id;
+
+  document.getElementById("classDate").value =
+    (schedule.class_date || "").slice(0, 10);
+
+  document.getElementById("classStartTime").value =
+    (schedule.start_time || "").slice(0, 5);
+
+  document.getElementById("classEndTime").value =
+    (schedule.end_time || "").slice(0, 5);
+
+  const saveBtn = document.querySelector(
+    '#scheduleEditor button[onclick="addSchedule()"]'
+  );
+  if (saveBtn) saveBtn.textContent = "Update Schedule";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function deleteSchedule(id) {
+  if (!confirm("এই Schedule মুছে ফেলতে চান?")) return;
+
+  const { error } = await db
+    .from("class_schedules")
+    .delete()
+    .eq("id", id);
 
   if (error) {
     alert(error.message);
     return;
   }
 
+  alert("Schedule deleted.");
   await loadSchedules();
 }
 
 async function loadSchedules() {
-  const { data, error } = await db.from("class_schedules")
-    .select("*").order("id", { ascending: false });
+  if (!courses.length) {
+    await loadCourses();
+  }
+
+  const { data, error } = await db
+    .from("class_schedules")
+    .select("*")
+    .order("class_date", { ascending: true });
 
   if (error) {
     msg("scheduleList", error.message);
@@ -625,19 +765,50 @@ async function loadSchedules() {
   }
 
   schedules = data || [];
+
+  if (!currentScheduleCourseId) {
+    renderScheduleCourses();
+    return;
+  }
+
   const box = document.getElementById("scheduleList");
+  if (!box) return;
+
   box.innerHTML = "";
 
-  schedules.forEach(s => {
+  const courseSchedules = schedules.filter(
+    s => String(s.course_id) === String(currentScheduleCourseId)
+  );
+
+  if (!courseSchedules.length) {
+    box.textContent = "এই কোর্সে এখনো কোনো Schedule নেই।";
+    return;
+  }
+
+  courseSchedules.forEach(s => {
     const div = document.createElement("div");
     div.className = "item";
-    div.textContent =
-      (s.title || "Class") + " — " +
-      (s.class_date || s.created_at || "");
+
+    const info = document.createElement("p");
+    info.textContent =
+      "Date: " + (s.class_date || "") +
+      " | Start: " + (s.start_time || "") +
+      " | End: " + (s.end_time || "");
+
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.onclick = () => editSchedule(s.id);
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.onclick = () => deleteSchedule(s.id);
+
+    div.appendChild(info);
+    div.appendChild(editBtn);
+    div.appendChild(deleteBtn);
     box.appendChild(div);
   });
-}
-
+ }
 async function loadMessages() {
   const { data, error } = await db.from("messages")
     .select("*").order("id", { ascending: false });
