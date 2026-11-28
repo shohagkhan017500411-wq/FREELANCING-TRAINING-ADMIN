@@ -535,6 +535,7 @@ async function deleteCourse(id) {
   await loadCourses();
 }
 
+
 async function loadPayments() {
   const { data, error } = await db
     .from("payment_submissions")
@@ -558,8 +559,11 @@ async function loadPayments() {
 
     const info = document.createElement("p");
     info.textContent =
-      "Student: " + (p.student_id || p.user_id || "") +
-      " | Amount: " + (p.amount ?? "") +
+      "Student: " + (p.student_name || p.user_id || "") +
+      " | Course: " + (p.course_title || "") +
+      " | Method: " + (p.payment_method || "") +
+      " | Sender: " + (p.sender_number || "") +
+      " | TrxID: " + (p.transaction_id || "") +
       " | Status: " + (p.status || "pending");
 
     const approve = document.createElement("button");
@@ -576,6 +580,7 @@ async function loadPayments() {
     box.appendChild(div);
   });
 }
+
 
 async function paymentStatus(id, status) {
   const { error } = await db.from("payment_submissions")
