@@ -139,20 +139,34 @@ Messages
 <div id="paymentList">Loading...</div>
 </div>
 
+
 <!-- SCHEDULE -->
 <div id="schedule" class="section">
-<h3>Class Schedule</h3>
+  <h3>Class Schedule</h3>
 
-<div class="panel">
-<input id="classTitle" placeholder="Class Name">
-<input id="classDate" type="datetime-local">
-<input id="classLink" placeholder="Meeting Link">
-<textarea id="classDetails" placeholder="Class Details"></textarea>
-<button onclick="addSchedule()">Save Schedule</button>
+  <div id="scheduleFolders" class="panel">
+    <h4>Select Course</h4>
+    <div id="scheduleCourseList"></div>
+  </div>
+
+  <div id="scheduleEditor" class="panel" style="display:none;">
+    <h4 id="scheduleCourseTitle">Course Schedule</h4>
+
+    <label>Class Date</label>
+    <input id="classDate" type="date">
+
+    <label>Start Time</label>
+    <input id="classStartTime" type="time">
+
+    <label>End Time</label>
+    <input id="classEndTime" type="time">
+
+    <button onclick="addSchedule()">Save Schedule</button>
+    <button onclick="backToScheduleFolders()">Back to Courses</button>
+    <div id="scheduleList"></div>
+  </div>
 </div>
 
-<div id="scheduleList"></div>
-</div>
 
 <!-- YOUTUBE LIVE -->
 <div id="videos" class="section">
