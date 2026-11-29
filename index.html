@@ -1085,7 +1085,7 @@ function backToVideoFolders() {
 
 async function refreshActiveLive() {
   const { data, error } = await db.from("active_class_live")
-    .select("*").eq("id", 1).maybeSingle();
+    .select("*").eq("course_id", currentCourseId).maybeSingle();
 
   if (error) {
     msg("liveMessage", error.message);
