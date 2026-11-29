@@ -341,7 +341,44 @@ Messages
 <button onclick="tab('videos',this)">Videos</button>
 <button onclick="tab('messages',this)">Messages</button>
 <button onclick="tab('privateChat',this)">Private Chat</button>
-</nav>
+</nav>  </div><!-- trainingAdminArea শেষ -->
+
+<!-- BD STORE ADMIN -->
+<div id="bdStoreArea" class="hide">
+  <div class="store-layout">
+
+    <aside class="store-sidebar">
+      <button class="selected" onclick="storeTab('storeSettings',this)">Web Settings</button>
+      <button onclick="storeTab('storeUsers',this)">Users</button>
+      <button onclick="storeTab('storeCodes',this)">Login Codes</button>
+      <button onclick="storeTab('storeProfiles',this)">Profiles</button>
+      <button onclick="storeTab('storeApps',this)">Apps & Games</button>
+      <button onclick="storeTab('storeCategories',this)">Categories</button>
+      <button onclick="storeTab('storeBanners',this)">Banners</button>
+      <button onclick="storeTab('storeDownloads',this)">Downloads</button>
+      <button onclick="storeTab('storeNotifications',this)">Notifications</button>
+      <button onclick="storeTab('storeStatistics',this)">Statistics</button>
+    </aside>
+
+    <main class="store-page">
+      <div id="storeSettings" class="store-subpage active">
+        <h2>Web Settings</h2>
+        <p>BD STORE Website Settings</p>
+      </div>
+
+      <div id="storeUsers" class="store-subpage"><h2>Users</h2></div>
+      <div id="storeCodes" class="store-subpage"><h2>Login Codes</h2></div>
+      <div id="storeProfiles" class="store-subpage"><h2>Profiles</h2></div>
+      <div id="storeApps" class="store-subpage"><h2>Apps & Games</h2></div>
+      <div id="storeCategories" class="store-subpage"><h2>Categories</h2></div>
+      <div id="storeBanners" class="store-subpage"><h2>Banners</h2></div>
+      <div id="storeDownloads" class="store-subpage"><h2>Downloads</h2></div>
+      <div id="storeNotifications" class="store-subpage"><h2>Notifications</h2></div>
+      <div id="storeStatistics" class="store-subpage"><h2>Statistics</h2></div>
+    </main>
+
+  </div>
+       </div>
 
 </section>
 </main>
