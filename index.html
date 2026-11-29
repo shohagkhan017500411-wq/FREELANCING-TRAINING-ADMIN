@@ -1237,31 +1237,7 @@ async function startYouTubeLive() {
   }
 
  
-  document.getElementById("trainingAdminArea")
-    .classList.toggle("hide", isStore);
-
-  document.getElementById("bdStoreArea")
-    .classList.toggle("hide", !isStore);
-
-  document.getElementById("trainingSwitch")
-    .classList.toggle("selected", !isStore);
-
-  document.getElementById("storeSwitch")
-    .classList.toggle("selected", isStore);
-}
-
-function storeTab(id, button) {
-  document.querySelectorAll(".store-subpage")
-    .forEach(el => el.classList.remove("active"));
-
-  document.getElementById(id)?.classList.add("active");
-
-  document.querySelectorAll(".store-sidebar button")
-    .forEach(el => el.classList.remove("selected"));
-
-  button.classList.add("selected");
- }
-
+  
   const { error } = await db.from("active_class_live").upsert({
     course_id: currentCourseId,
     folder_name: course?.title || "",
