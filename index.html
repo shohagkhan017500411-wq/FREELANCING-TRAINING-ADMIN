@@ -1236,11 +1236,7 @@ async function startYouTubeLive() {
     return;
   }
 
-  const course = courses.find(c =>
-    String(c.id) === String(currentCourseId)
-  );function showAdminArea(area) {
-  const isStore = area === "store";
-
+ 
   document.getElementById("trainingAdminArea")
     .classList.toggle("hide", isStore);
 
