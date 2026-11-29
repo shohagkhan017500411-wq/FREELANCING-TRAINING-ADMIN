@@ -1297,7 +1297,38 @@ async function stopYouTubeLive() {
 
   msg("liveStatus", "লাইভ বন্ধ");
   msg("liveMessage", "লাইভ বন্ধ হয়েছে।");
-}
+}  async function sendStoreLoginCode() {
+  const phone = document.getElementById("storeLoginPhone").value.trim();
+  const code = document.getElementById("storeLoginCode").value.trim();
+  const message = document.getElementById("storeLoginCodeMessage");
+  const review = document.getElementById("storeLoginCodeReview");
+
+  if (!/^\+?8801[3-9]\d{8}$/.test(phone)) {
+    message.textContent = "সঠিক ফোন নম্বর দিন।";
+    return;
+  }
+
+  if (!/^\d{4,8}$/.test(code)) {
+    message.textContent = "৪-৮ সংখ্যার কোড লিখুন।";
+    return;
+  }
+
+  message.textContent = "SMS পাঠানোর অনুরোধ করা হচ্ছে...";
+
+  try {
+    const { error } = await db.functions.invoke(
+      "send-store-login-code",
+      { body: { phone, code } }
+    );
+
+    if (error) throw error;
+
+    message.textContent = "SMS পাঠানো হয়েছে।";
+    review.textContent = phone + " — পাঠানো হয়েছে";
+  } catch (error) {
+    message.textContent = "SMS পাঠানো যায়নি। সার্ভার সেটআপ প্রয়োজন।";
+  }
+   }
 function showAdminArea(area) {
   const isStore = area === "store";
 
