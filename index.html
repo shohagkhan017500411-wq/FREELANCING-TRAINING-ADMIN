@@ -1296,7 +1296,33 @@ async function stopYouTubeLive() {
   msg("liveStatus", "লাইভ বন্ধ");
   msg("liveMessage", "লাইভ বন্ধ হয়েছে।");
 }
+function showAdminArea(area) {
+  const isStore = area === "store";
 
+  document.getElementById("trainingAdminArea")
+    .classList.toggle("hide", isStore);
+
+  document.getElementById("bdStoreArea")
+    .classList.toggle("hide", !isStore);
+
+  document.getElementById("trainingSwitch")
+    .classList.toggle("selected", !isStore);
+
+  document.getElementById("storeSwitch")
+    .classList.toggle("selected", isStore);
+}
+
+function storeTab(id, button) {
+  document.querySelectorAll(".store-subpage")
+    .forEach(el => el.classList.remove("active"));
+
+  document.getElementById(id)?.classList.add("active");
+
+  document.querySelectorAll(".store-sidebar button")
+    .forEach(el => el.classList.remove("selected"));
+
+  button.classList.add("selected");
+ }
 /* SESSION RESTORE */
 
 (async function restoreAdmin() {
