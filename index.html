@@ -367,7 +367,33 @@ Messages
       </div>
 
       <div id="storeUsers" class="store-subpage"><h2>Users</h2></div>
-      <div id="storeCodes" class="store-subpage"><h2>Login Codes</h2></div>
+      <div id="storeCodes" class="store-subpage">
+  <h2>Login Codes</h2>
+
+  <div class="panel">
+    <h3>ব্যবহারকারীর নাম্বার</h3>
+    <input id="storeLoginPhone" type="tel"
+      placeholder="+8801XXXXXXXXX">
+
+    <h3>লগইন কোড</h3>
+    <input id="storeLoginCode" type="text"
+      inputmode="numeric" maxlength="8"
+      placeholder="কোড লিখুন">
+
+    <button onclick="sendStoreLoginCode()">
+      কোড পাঠান
+    </button>
+
+    <p id="storeLoginCodeMessage"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Review</h3>
+    <div id="storeLoginCodeReview">
+      এখনো কোনো কোড পাঠানো হয়নি।
+    </div>
+  </div>
+      </div>
       <div id="storeProfiles" class="store-subpage"><h2>Profiles</h2></div>
       <div id="storeApps" class="store-subpage"><h2>Apps & Games</h2></div>
       <div id="storeCategories" class="store-subpage"><h2>Categories</h2></div>
