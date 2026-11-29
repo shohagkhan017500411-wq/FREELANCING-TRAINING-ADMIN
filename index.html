@@ -147,7 +147,20 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
 </div>
 <button onclick="logout()" class="secondary">Logout</button>
 </div>
+<!-- ADMIN PANEL SWITCH -->
+<div class="store-switch" id="trainingSwitchArea">
+  <button id="trainingSwitch" class="selected"
+    onclick="showAdminArea('training')">
+    আগের প্যানেল
+  </button>
 
+  <button id="storeSwitch"
+    onclick="showAdminArea('store')">
+    BD STORE
+  </button>
+</div>
+
+<div id="trainingAdminArea">
 <!-- OVERVIEW -->
 <div id="overview" class="section active">
 <h3>Overview</h3>
