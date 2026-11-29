@@ -46,7 +46,76 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
  .nav button{font-size:9px;padding:9px 1px}
  .chat-layout{grid-template-columns:1fr}
  .chat-list{max-height:180px}
+}  /* BD STORE ADMIN DESIGN */
+.store-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 15px 0;
 }
+
+.store-switch button {
+  padding: 15px;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.store-switch button.selected {
+  background: #102a43;
+  color: white;
+}
+
+.store-layout {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 12px;
+}
+
+.store-sidebar {
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.store-sidebar button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 4px 0;
+  background: #e8f0f8;
+  color: #102a43;
+}
+
+.store-sidebar button.selected {
+  background: #102a43;
+  color: white;
+}
+
+.store-page {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  min-height: 300px;
+}
+
+.store-subpage {
+  display: none;
+}
+
+.store-subpage.active {
+  display: block;
+}
+
+@media(max-width:600px) {
+  .store-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .store-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+ }
 </style>
 </head>
 
