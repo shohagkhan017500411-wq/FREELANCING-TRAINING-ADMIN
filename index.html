@@ -1141,8 +1141,11 @@ async function startYouTubeLive() {
 
 async function stopYouTubeLive() {
   const { error } = await db.from("active_class_live")
-    .update({ is_live: false })
-    .eq("id", 1);
+    .update({
+      is_live: false,
+      updated_at: new Date().toISOString()
+    })
+    .eq("course_id", currentCourseId);
 
   if (error) {
     alert(error.message);
