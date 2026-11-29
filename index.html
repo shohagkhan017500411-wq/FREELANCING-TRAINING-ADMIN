@@ -1129,13 +1129,6 @@ async function startYouTubeLive() {
     is_live: true,
     updated_at: new Date().toISOString()
   }, { onConflict: "course_id" });
-    course_id: currentCourseId,
-    folder_name: course?.title || "",
-    youtube_url: url,
-    youtube_video_id: match[1],
-    is_live: true,
-    updated_at: new Date().toISOString()
-  });
 
   if (error) {
     alert(error.message);
