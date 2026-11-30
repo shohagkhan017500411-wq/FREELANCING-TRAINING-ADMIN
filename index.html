@@ -1373,8 +1373,90 @@ function storeTab(id, button) {
   } else {
     await db.auth.signOut();
   }
-})();
-</script>
+})();  async function loadStorePhoneApprovals() {
+  const list = document.getElementById("storePhoneApprovalsList");
+  const message = document.getElementById("storePhoneApprovalsMessage");
+
+  message.textContent = "লোড হচ্ছে...";
+  list.replaceChildren();
+
+  const { data, error } = await db
+    .from("store_phone_approvals")
+    .select("id, phone, status, submitted_at")
+    .order("submitted_at", { ascending: false });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    message.textContent = "কোনো অনুরোধ নেই।";
+    return;
+  }
+
+  message.textContent = "মোট অনুরোধ: " + data.length;
+
+  data.forEach(request => {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const phone = document.createElement("p");
+    phone.textContent = "নাম্বার: " + request.phone;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + request.status;
+
+    item.append(phone, status);
+
+    if (request.status === "pending") {
+      const approve = document.createElement("button");
+      approve.textContent = "Approve";
+      approve.className = "success";
+      approve.onclick = () =>
+        updateStorePhoneApproval(request.id, "approved");
+
+      const reject = document.createElement("button");
+      reject.textContent = "Reject";
+      reject.className = "danger";
+      reject.onclick = () =>
+        updateStorePhoneApproval(request.id, "rejected");
+
+      item.append(approve, reject);
+    }
+
+    list.appendChild(item);
+  });
+}
+
+async function updateStorePhoneApproval(id, status) {
+  const { data: userData } = await db.auth.getUser();
+
+  if (!userData.user) {
+    alert("Admin Login প্রয়োজন।");
+    return;
+  }
+
+  const { error } = await db
+    .from("store_phone_approvals")
+    .update({
+      status: status,
+      approved_at: status === "approved"
+        ? new Date().toISOString()
+        : null,
+      approved_by: userData.user.id
+    })
+    .eq("id", id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("স্ট্যাটাস আপডেট হয়েছে।");
+  loadStorePhoneApprovals();
+ }
+</script> 
 
 </body>
   </html>
