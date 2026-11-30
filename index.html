@@ -1351,8 +1351,7 @@ function showAdminArea(area) {
   document.getElementById("storeSwitch")
     .classList.toggle("selected", isStore);
 }
-
-function storeTab(id, button) {
+   function storeTab(id, button) {
   document.querySelectorAll(".store-subpage")
     .forEach(el => el.classList.remove("active"));
 
@@ -1362,7 +1361,11 @@ function storeTab(id, button) {
     .forEach(el => el.classList.remove("selected"));
 
   button.classList.add("selected");
- }
+
+  if (id === "storeCodes") {
+    loadStorePhoneApprovals();
+  }
+   }
 /* SESSION RESTORE */
 
 (async function restoreAdmin() {
