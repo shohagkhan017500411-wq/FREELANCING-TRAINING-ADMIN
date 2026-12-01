@@ -1469,6 +1469,81 @@ async function updateStorePhoneApproval(id, status) {
 
   alert("স্ট্যাটাস আপডেট হয়েছে।");
   loadStorePhoneApprovals();
+ } 
+ const storeClient = new Appwrite.Client()
+  .setEndpoint("https://sgp.cloud.appwrite.io/v1")
+  .setProject("bd-store");
+
+const storeAccount = new Appwrite.Account(storeClient);
+const storeStorage = new Appwrite.Storage(storeClient);
+const storeTables = new Appwrite.TablesDB(storeClient);
+
+const STORE_DB = "bd_store_database";
+const STORE_TABLE = "store_apps";
+const STORE_BUCKET = "bd-store-profiles";
+
+let selectedStoreImage = null;
+
+function previewStoreAppImage(event) {
+  selectedStoreImage = event.target.files[0];
+  if (!selectedStoreImage) return;
+
+  const preview = document.getElementById("storeAppImagePreview");
+  preview.src = URL.createObjectURL(selectedStoreImage);
+  preview.style.display = "block";
+}
+
+async function addStoreApp() {
+  const name = document.getElementById("storeAppName").value.trim();
+  const link = document.getElementById("storeAppLink").value.trim();
+  const message = document.getElementById("storeAppMessage");
+
+  if (!name || !link || !selectedStoreImage) {
+    message.textContent = "নাম, ছবি ও লিংক দিন।";
+    return;
+  }
+
+  if (!/^https?:\/\//i.test(link)) {
+    message.textContent = "সঠিক লিংক দিন।";
+    return;
+  }
+
+  try {
+    const user = await storeAccount.get();
+    message.textContent = "ছবি আপলোড হচ্ছে...";
+
+    const uploaded = await storeStorage.createFile({
+      bucketId: STORE_BUCKET,
+      fileId: Appwrite.ID.unique(),
+      file: selectedStoreImage,
+      permissions: [
+        Appwrite.Permission.read(Appwrite.Role.any()),
+        Appwrite.Permission.update(Appwrite.Role.user(user.$id)),
+        Appwrite.Permission.delete(Appwrite.Role.user(user.$id))
+      ]
+    });
+
+    const imageURL = storeStorage.getFileView({
+      bucketId: STORE_BUCKET,
+      fileId: uploaded.$id
+    });
+
+    await storeTables.createRow({
+      databaseId: STORE_DB,
+      tableId: STORE_TABLE,
+      rowId: Appwrite.ID.unique(),
+      data: {
+        app_name: name,
+        app_link: link,
+        image_url: imageURL.toString()
+      }
+    });
+
+    message.textContent = "অ্যাপ যোগ হয়েছে!";
+  } catch (error) {
+    console.error(error);
+    message.textContent = "সমস্যা: " + error.message;
+  }
  }
 </script> 
 
