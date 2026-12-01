@@ -368,8 +368,48 @@ Messages
       </div>
 
       <div id="storeApps" class="store-subpage">
-        <h2>🎮 অ্যাপ ও গেম ব্যবস্থাপনা</h2>
-        <p>এখানে অ্যাপ ও গেমের তথ্য এবং ভিডিও আপডেটের ব্যবস্থা থাকবে।</p>
+  <h2>🎮 অ্যাপ ও গেম ব্যবস্থাপনা</h2>
+
+  <div class="panel">
+    <h3>নতুন অ্যাপ যোগ করুন</h3>
+
+    <input class="field" id="storeAppName"
+      placeholder="অ্যাপের নাম">
+
+    <input class="field" id="storeAppImage"
+      placeholder="অ্যাপের ছবির লিংক">
+
+    <input class="field" id="storeAppLink"
+      type="url" placeholder="অ্যাপের লিংক">
+
+    <input class="field" id="storeAppReviews"
+      type="number" min="0" value="0"
+      placeholder="রিভিউ সংখ্যা">
+
+    <input class="field" id="storeAppDownloads"
+      type="number" min="0" value="0"
+      placeholder="ডাউনলোড সংখ্যা">
+
+    <button class="primary" onclick="addStoreApp()">
+      অ্যাপ যোগ করুন
+    </button>
+
+    <p id="storeAppMessage"></p>
+  </div>
+
+  <div class="panel">
+    <h3>অ্যাপের হিসাব</h3>
+    <p>মোট অ্যাপ: <strong id="storeAppTotal">0</strong></p>
+    <p>মোট রিভিউ: <strong id="storeReviewTotal">0</strong></p>
+    <p>মোট ডাউনলোড: <strong id="storeDownloadTotal">0</strong></p>
+  </div>
+
+  <div class="panel">
+    <h3>যোগ করা অ্যাপ</h3>
+    <div id="storeAppList">
+      এখনো কোনো অ্যাপ যোগ করা হয়নি।
+    </div>
+  </div>
       </div>
 
     </main>
