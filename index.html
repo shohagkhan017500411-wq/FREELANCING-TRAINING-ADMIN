@@ -375,44 +375,36 @@ Messages
     <input id="storeLoginPhone" type="tel"
       placeholder="+8801XXXXXXXXX">
 
-    <h3>লগইন কোড</h3>
-    <input id="storeLoginCode" type="text"
-      inputmode="numeric" maxlength="8"
-      placeholder="কোড লিখুন">
+<!-- BD STORE ADMIN -->
+<div id="bdStoreArea" class="hide">
+  <div class="store-layout">
 
-    <button onclick="sendStoreLoginCode()">
-      কোড পাঠান
-    </button>
+    <aside class="store-sidebar">
+      <button class="selected"
+        onclick="storeTab('storeBanners',this)">
+        📢 বিজ্ঞাপন
+      </button>
 
-    <p id="storeLoginCodeMessage"></p>
-  </div>
+      <button onclick="storeTab('storeApps',this)">
+        🎮 অ্যাপ ও গেম
+      </button>
+    </aside>
 
-  <div class="panel">
-    <h3>Review</h3>
-    <div id="storeLoginCodeReview">
-      এখনো কোনো কোড পাঠানো হয়নি।
-    </div>
-  </div> <div class="panel">
-  <h3>BD STORE Phone Approval Requests</h3>
-  <p id="storePhoneApprovalsMessage">অনুরোধ লোড হয়নি।</p>
-  <div id="storePhoneApprovalsList"></div>
-  <button onclick="loadStorePhoneApprovals()">
-    Refresh Requests
-  </button>
-  </div>
+    <main class="store-page">
+
+      <div id="storeBanners" class="store-subpage active">
+        <h2>📢 বিজ্ঞাপন ব্যবস্থাপনা</h2>
+        <p>এখানে বিজ্ঞাপন যোগ ও আপডেট করা যাবে।</p>
       </div>
-      <div id="storeProfiles" class="store-subpage"><h2>Profiles</h2></div>
-      <div id="storeApps" class="store-subpage"><h2>Apps & Games</h2></div>
-      <div id="storeCategories" class="store-subpage"><h2>Categories</h2></div>
-      <div id="storeBanners" class="store-subpage"><h2>Banners</h2></div>
-      <div id="storeDownloads" class="store-subpage"><h2>Downloads</h2></div>
-      <div id="storeNotifications" class="store-subpage"><h2>Notifications</h2></div>
-      <div id="storeStatistics" class="store-subpage"><h2>Statistics</h2></div>
+
+      <div id="storeApps" class="store-subpage">
+        <h2>🎮 অ্যাপ ও গেম ব্যবস্থাপনা</h2>
+        <p>এখানে অ্যাপ ও গেমের তথ্য এবং ভিডিও আপডেটের ব্যবস্থা থাকবে।</p>
+      </div>
+
     </main>
-
   </div>
-       </div>
-
+</div>
 </section>
 </main>
 
