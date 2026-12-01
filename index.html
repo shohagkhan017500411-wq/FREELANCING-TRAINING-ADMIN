@@ -1504,6 +1504,57 @@ async function addStoreApp() {
     return;
   }
 
+   async function loadStoreApps() {
+  const box = document.getElementById("storeAppList");
+  if (!box) return;
+
+  box.textContent = "অ্যাপের তালিকা লোড হচ্ছে...";
+
+  try {
+    const result = await storeTables.listRows({
+      databaseId: STORE_DB,
+      tableId: STORE_TABLE
+    });
+
+    box.replaceChildren();
+
+    if (!result.rows || result.rows.length === 0) {
+      box.textContent = "এখনো কোনো অ্যাপ যোগ করা হয়নি।";
+      return;
+    }
+
+    result.rows.forEach(row => {
+      const item = document.createElement("div");
+      item.className = "item";
+
+      const title = document.createElement("b");
+      title.textContent = row.app_name || "নাম নেই";
+      item.appendChild(title);
+
+      if (row.image_url) {
+        const img = document.createElement("img");
+        img.src = row.image_url;
+        img.alt = row.app_name || "অ্যাপের ছবি";
+        img.style.cssText =
+          "display:block;width:90px;height:90px;object-fit:cover;border-radius:10px;margin:8px 0";
+        item.appendChild(img);
+      }
+
+      const link = document.createElement("a");
+      link.href = row.app_link;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "ডাউনলোড লিংক খুলুন";
+      item.appendChild(link);
+
+      box.appendChild(item);
+    });
+
+  } catch (error) {
+    console.error("BD STORE app list:", error);
+    box.textContent = "তালিকা লোড হয়নি: " + error.message;
+  }
+}
   if (!/^https:\/\//i.test(link)) {
     message.textContent = "সঠিক HTTPS লিংক দিন।";
     return;
