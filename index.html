@@ -366,29 +366,39 @@ Messages
         <h2>📢 বিজ্ঞাপন ব্যবস্থাপনা</h2>
         <p>এখানে বিজ্ঞাপন যোগ ও আপডেট করা যাবে।</p>
       </div>
-
-      <div id="storeApps" class="store-subpage">
-  <h2>🎮 অ্যাপ ও গেম ব্যবস্থাপনা</h2>
+<div id="storeApps" class="store-subpage">
+  <h2>🎮 অ্যাপ ও গেম</h2>
 
   <div class="panel">
     <h3>নতুন অ্যাপ যোগ করুন</h3>
 
-    <input class="field" id="storeAppName"
-      placeholder="অ্যাপের নাম">
+    <input
+      class="field"
+      id="storeAppName"
+      placeholder="অ্যাপ বা গেমের নাম"
+    >
 
-    <input class="field" id="storeAppImage"
-      placeholder="অ্যাপের ছবির লিংক">
+    <label>গ্যালারি থেকে ছবি নির্বাচন করুন</label>
+    <input
+      class="field"
+      id="storeAppImageFile"
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      onchange="previewStoreAppImage(event)"
+    >
 
-    <input class="field" id="storeAppLink"
-      type="url" placeholder="অ্যাপের লিংক">
+    <img
+      id="storeAppImagePreview"
+      style="display:none;width:100px;height:100px;object-fit:cover;border-radius:12px;"
+      alt="অ্যাপের ছবি"
+    >
 
-    <input class="field" id="storeAppReviews"
-      type="number" min="0" value="0"
-      placeholder="রিভিউ সংখ্যা">
-
-    <input class="field" id="storeAppDownloads"
-      type="number" min="0" value="0"
-      placeholder="ডাউনলোড সংখ্যা">
+    <input
+      class="field"
+      id="storeAppLink"
+      type="url"
+      placeholder="অ্যাপের লিংক"
+    >
 
     <button class="primary" onclick="addStoreApp()">
       অ্যাপ যোগ করুন
@@ -398,20 +408,12 @@ Messages
   </div>
 
   <div class="panel">
-    <h3>অ্যাপের হিসাব</h3>
-    <p>মোট অ্যাপ: <strong id="storeAppTotal">0</strong></p>
-    <p>মোট রিভিউ: <strong id="storeReviewTotal">0</strong></p>
-    <p>মোট ডাউনলোড: <strong id="storeDownloadTotal">0</strong></p>
-  </div>
-
-  <div class="panel">
-    <h3>যোগ করা অ্যাপ</h3>
+    <h3>যোগ করা অ্যাপ ও গেম</h3>
     <div id="storeAppList">
       এখনো কোনো অ্যাপ যোগ করা হয়নি।
     </div>
   </div>
-      </div>
-
+ </div>
     </main>
   </div>
 </div>
